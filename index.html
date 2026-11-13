@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
   <title>Shvilligan Games</title>
-  <meta name="description" content="Shvilligan Games — independent game studio. Crackface — guess-the-secret-character party game for 2–4 players. Who is AI? — cyberpunk social deduction for 5–9 players." />
+  <meta name="description" content="Shvilligan Games — independent game studio. Penalty Bluff — a one-on-one penalty shootout mind game. Crackface — guess-the-secret-character party game for 2–4 players. Who is AI? — cyberpunk social deduction for 5–9 players." />
 
   <link rel="icon" type="image/png" href="games/crackface/icon.png" />
   <link rel="apple-touch-icon" href="games/crackface/icon.png" />
@@ -30,7 +30,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Jura:wght@400;500;700&family=Russo+One&family=Black+Ops+One&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Jura:wght@400;500;700&family=Russo+One&family=Black+Ops+One&family=Oswald:wght@700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -328,6 +328,195 @@
       .links { flex-direction: column; }
     }
 
+    /* ===== Penalty Bluff card (own brand: cut paper — pitch-green paper with a
+       cream edge, mustard and tomato, ink shadows; Oswald + Rubik as in the game) ===== */
+    .pb-card {
+      --pb-paper: #22362D;
+      --pb-cream: #EFE6D2;
+      --pb-cream-dim: #C9C1AC;
+      --pb-ink: #1C1B19;
+      --pb-tomato: #D9482B;
+      --pb-mustard: #E7A92F;
+      --pb-cut: polygon(0 1.4%, 2.2% 0, 97% 0.6%, 100% 2.6%, 99.4% 97.4%, 97.6% 100%, 1.8% 99.2%, 0.4% 96.8%);
+      position: relative;
+      margin-bottom: 56px;
+      filter: drop-shadow(7px 8px 0 var(--pb-ink));
+    }
+    /* The cream edge: the outer sheet shows 4px around the green one. */
+    .pb-card .pb-edge {
+      background: var(--pb-cream);
+      clip-path: var(--pb-cut);
+      padding: 4px;
+    }
+    .pb-card .pb-paper {
+      background:
+        radial-gradient(ellipse at 20% 0%, rgba(239, 230, 210, 0.06), transparent 55%),
+        var(--pb-paper);
+      clip-path: var(--pb-cut);
+      color: var(--pb-cream);
+      padding: 40px 32px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    /* Tilted mustard sticker — like the game's paper labels. */
+    .pb-card .pb-tag {
+      position: absolute;
+      top: -16px; left: 24px;
+      z-index: 1;
+      transform: rotate(-3deg);
+      background: var(--pb-mustard);
+      color: var(--pb-ink);
+      padding: 5px 14px;
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 3px;
+      clip-path: polygon(0 6%, 4% 0, 97% 4%, 100% 92%, 95% 100%, 2% 96%);
+    }
+    .pb-card .pb-head {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .pb-card .pb-icon {
+      flex-shrink: 0;
+      width: clamp(96px, 22vw, 132px);
+      aspect-ratio: 1;
+      display: block;
+      border-radius: 22px;
+      border: 3px solid var(--pb-cream);
+      box-shadow: 5px 6px 0 var(--pb-ink);
+    }
+    .pb-card .pb-titles { flex: 1; min-width: 0; }
+    .pb-card .pb-title {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(32px, 7vw, 50px);
+      line-height: 1;
+      letter-spacing: 1px;
+      color: var(--pb-cream);
+      text-shadow: 3px 3px 0 var(--pb-ink);
+    }
+    .pb-card .pb-subtitle {
+      margin-top: 10px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: clamp(12px, 2.4vw, 15px);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--pb-mustard);
+    }
+    .pb-card .pb-divider {
+      height: 3px;
+      background: var(--pb-cream);
+      opacity: 0.85;
+      clip-path: polygon(0 0, 100% 30%, 99% 100%, 1% 70%);
+    }
+    .pb-card .pb-features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pb-card .pb-feat {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: 'Rubik', sans-serif;
+      font-weight: 500;
+      font-size: clamp(14px, 3vw, 17px);
+      line-height: 1.4;
+      color: var(--pb-cream);
+    }
+    .pb-card .pb-feat .pb-arrow { color: var(--pb-tomato); flex-shrink: 0; }
+    .pb-card .pb-feat b { color: var(--pb-mustard); font-weight: 700; }
+    .pb-card .pb-links {
+      display: flex;
+      flex-direction: row;
+      gap: 14px;
+    }
+    .pb-card .pb-cta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      text-decoration: none;
+      background: var(--pb-mustard);
+      color: var(--pb-ink);
+      border: 3px solid var(--pb-ink);
+      box-shadow: 5px 5px 0 var(--pb-ink);
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .pb-card .pb-cta:hover, .pb-card .pb-cta:focus-visible {
+      transform: translate(3px, 3px);
+      box-shadow: 2px 2px 0 var(--pb-ink);
+      outline: none;
+    }
+    .pb-card .pb-cta--disabled,
+    .pb-card .pb-cta--disabled:hover {
+      background: var(--pb-cream-dim);
+      opacity: 0.6;
+      cursor: default;
+      transform: none;
+      box-shadow: 5px 5px 0 var(--pb-ink);
+    }
+    .pb-card .pb-cta .pb-badge {
+      width: 46px; height: 46px;
+      flex-shrink: 0;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .pb-card .pb-cta .pb-badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .pb-card .pb-cta .pb-meta { display: flex; flex-direction: column; min-width: 0; }
+    .pb-card .pb-cta .pb-lbl {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 10px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: rgba(28, 27, 25, 0.7);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pb-card .pb-cta .pb-val {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      font-size: clamp(16px, 3.4vw, 20px);
+      letter-spacing: 0.5px;
+      color: var(--pb-ink);
+      white-space: nowrap;
+    }
+    /* Phones: side-by-side store buttons get too narrow — stack them. */
+    @media (max-width: 560px) {
+      .pb-card .pb-links { flex-direction: column; }
+    }
+    .pb-card .pb-footer-links {
+      align-self: center;
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pb-card .pb-footer-links a {
+      font-family: 'Rubik', sans-serif;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--pb-cream-dim);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+    .pb-card .pb-footer-links a.pb-site { color: var(--pb-mustard); }
+    .pb-card .pb-footer-links a:hover, .pb-card .pb-footer-links a:focus-visible {
+      color: var(--pb-cream);
+      outline: none;
+    }
+
     /* ===== Crackface card (own brand: cream cards, burnt-orange, hard square shadows) ===== */
     .cf-card {
       --cf-cream: #EDE8D5;
@@ -587,6 +776,52 @@
     </header>
 
     <main>
+      <section class="pb-card">
+        <div class="pb-tag">GAME :: 03</div>
+        <div class="pb-edge"><div class="pb-paper">
+          <div class="pb-head">
+            <img class="pb-icon" src="games/penalty-bluff/icon.png" alt="Penalty Bluff icon">
+            <div class="pb-titles">
+              <div class="pb-title">PENALTY BLUFF</div>
+              <div class="pb-subtitle"><span data-ru>Покажи влево — бей вправо</span><span data-en>Fake left. Shoot right.</span></div>
+            </div>
+          </div>
+
+          <div class="pb-divider"></div>
+
+          <div class="pb-features">
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>серия пенальти <b>один на один</b>: бьющий и вратарь <b>тайно</b> выбирают угол — совпало, сейв, нет — гол</span><span data-en>a <b>one-on-one</b> penalty shootout: shooter and keeper pick a corner <b>in secret</b> — same corner, saved; different, goal</span></div>
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>вдвоём на одном телефоне</b>, <b>по сети</b> по коду или ссылке или <b>против ИИ</b>, который учится на тебе</span><span data-en><b>two players on one phone</b>, <b>online</b> with a code or a link, or <b>vs an AI</b> that learns how you play</span></div>
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>матч — <b>за пару минут</b></span><span data-en><b>a couple of minutes</b> per match</span></div>
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>карьера</b>: у каждого соперника своя привычка — вычисли её и открой досье</span><span data-en><b>career</b>: every rival has a habit — find it and unlock their dossier</span></div>
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>камера вместо фона</b>: игра снимает матч вместе с твоей реакцией</span><span data-en><b>camera background</b>: the game records the match with your reaction</span></div>
+            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>друг по ссылке играет <b>прямо в браузере</b>, без установки</span><span data-en>a friend with the link plays <b>right in the browser</b>, no install</span></div>
+          </div>
+
+          <div class="pb-links">
+            <a class="pb-cta" href="https://apps.apple.com/app/id6831475362" rel="noopener">
+              <span class="pb-badge"><img src="assets/badge-app-store.png" alt=""></span>
+              <span class="pb-meta">
+                <span class="pb-val">App Store</span>
+              </span>
+            </a>
+            <span class="pb-cta pb-cta--disabled" aria-disabled="true">
+              <span class="pb-badge"><img src="assets/badge-google-play.jpg" alt=""></span>
+              <span class="pb-meta">
+                <span class="pb-lbl"><span data-ru>Скоро · Coming soon</span><span data-en>Coming soon</span></span>
+                <span class="pb-val">Google Play</span>
+              </span>
+            </span>
+          </div>
+
+          <div class="pb-footer-links">
+            <a class="pb-site" href="https://penaltybluff.com/" rel="noopener">penaltybluff.com</a>
+            <a href="https://penaltybluff.com/privacy/" rel="noopener">Privacy Policy</a>
+            <a href="https://penaltybluff.com/terms/" rel="noopener">Terms of Use</a>
+          </div>
+        </div></div>
+      </section>
+
       <section class="cf-card">
         <div class="cf-tag">GAME :: 02</div>
         <div class="cf-head">
