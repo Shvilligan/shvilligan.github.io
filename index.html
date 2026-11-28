@@ -3,17 +3,27 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>Shvilligan Games</title>
-  <meta name="description" content="Shvilligan Games — independent game studio. Penalty Bluff — a one-on-one penalty shootout mind game. Crackface — guess-the-secret-character party game for 2–4 players. Who is AI? — cyberpunk social deduction for 5–9 players." />
+  <title>Shvilligan Games — Table 42, Penalty Bluff, Crackface, Who is AI?</title>
+  <meta name="description" content="Shvilligan Games: Table 42 — 39 board games for two. Penalty Bluff — a one-on-one penalty shootout mind game. Crackface — three party games in one. Who is AI? — cyberpunk mafia for 5–9 players." />
+  <meta name="theme-color" content="#131315" />
+  <meta name="color-scheme" content="dark" />
 
-  <link rel="icon" type="image/png" href="games/crackface/icon.png" />
-  <link rel="apple-touch-icon" href="games/crackface/icon.png" />
+  <!-- Studio mark: one letter cut out ransom-style — a cream tile with a hard
+       burnt-orange shadow on graphite. Inline SVG, so no extra request. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23131315'/%3E%3Cg transform='rotate(-7 32 32)'%3E%3Crect x='17' y='13' width='34' height='40' rx='3' fill='%23B84A1E'/%3E%3Crect x='13' y='9' width='34' height='40' rx='3' fill='%23EDE8D5'/%3E%3Ctext x='30' y='41.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-weight='700' font-size='34' fill='%231A1208'%3ES%3C/text%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
   <!-- Open Graph — so link previews in Instagram / Telegram look right. -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Shvilligan Games — Crackface" />
-  <meta property="og:description" content="Crackface — вечеринка-угадайка: угадай секретного персонажа. 2–4 игрока, на одном телефоне, каждый со своего или онлайн." />
-  <meta property="og:image" content="https://shvilligan.github.io/games/crackface/icon.png" />
+  <meta property="og:site_name" content="Shvilligan Games" />
+  <meta property="og:url" content="https://shvilligan.github.io/" />
+  <meta property="og:title" content="Shvilligan Games — Table 42 · Penalty Bluff · Crackface · Who is AI?" />
+  <meta property="og:description" content="Table 42 — 39 настольных игр для двоих, Penalty Bluff — серия пенальти один на один, Crackface — три игры в одной, Who is AI? — киберпанк-мафия на 5–9 игроков." />
+  <meta property="og:image" content="https://shvilligan.github.io/assets/og-cover.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Shvilligan Games: Table 42, Penalty Bluff, Crackface, Who is AI?" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <script>
     // Resolve UI language before first paint to avoid a flash of the wrong locale.
@@ -25,23 +35,36 @@
       var lang = stored || (nav.indexOf('ru') === 0 ? 'ru' : 'en');
       document.documentElement.lang = lang;
       document.documentElement.setAttribute('data-lang', lang);
+      document.documentElement.classList.add('js');
     })();
   </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Jura:wght@400;500;700&family=Russo+One&family=Black+Ops+One&family=Oswald:wght@700&family=Rubik:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=IBM+Plex+Mono:wght@400;500&family=Jura:wght@400;500;700&family=Orbitron:wght@700;900&family=Oswald:wght@700&family=PT+Serif:wght@400;700&family=Rubik:wght@500;700&family=Russo+One&display=swap" rel="stylesheet">
 
   <style>
+    /* ================================================================
+       STUDIO FRAME — graphite, no colour of its own. The ambient light
+       borrows the brand colour of whichever card is in view.
+       ================================================================ */
+    @property --amb-1 { syntax: '<color>'; inherits: false; initial-value: rgba(255, 228, 190, 0.11); }
+    @property --amb-2 { syntax: '<color>'; inherits: false; initial-value: rgba(150, 162, 190, 0.08); }
+    @property --amb-3 { syntax: '<color>'; inherits: false; initial-value: rgba(255, 255, 255, 0.03); }
+
     :root {
-      --bg-deep: #02070c;
-      --cyan: #00e5ff;
-      --cyan-soft: #56f0e6;
-      --orange: #ff8a00;
-      --text: #e7fcff;
-      --muted: #97b4bc;
-      --panel-bg: rgba(7, 19, 26, 0.72);
-      --panel-border: #5fdce4;
+      --graphite: #131315;
+      --graphite-up: #1b1b1e;
+      --line: rgba(255, 255, 255, 0.09);
+      --ink: #ECEAE6;
+      --muted: #A9A6A0;
+      --faint: #9a968f;
+      --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+      /* brand swatches used by the frame (dock bars, ransom tiles) */
+      --c-t42: #D8B96E;
+      --c-pb: #E7A92F;
+      --c-cf: #E2672F;
+      --c-wia: #00E5FF;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -51,281 +74,622 @@
     html[data-lang="en"] [data-en] { display: inline; }
     html[data-lang="en"] [data-ru] { display: none; }
 
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
+
+    html { background: var(--graphite); }
+    body {
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: var(--mono);
+      background-color: var(--graphite);
+      /* fine paper grain — a static tile, painted once */
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 .07 0 0 0 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      overflow-x: hidden;
+    }
+
+    /* The chameleon light. One fixed layer, gradients only (no blur filter);
+       it repaints only while a scene change fades (1.6 s), never on scroll. */
+    .ambient {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      /* the largest viewport, so no unlit strip shows when a phone's URL bar collapses */
+      height: 100vh;
+      height: 100lvh;
+      z-index: 0;
+      pointer-events: none;
+      --amb-1: rgba(255, 228, 190, 0.11);
+      --amb-2: rgba(150, 162, 190, 0.08);
+      --amb-3: rgba(255, 255, 255, 0.03);
+      background:
+        radial-gradient(46vmax 62vmax at 6% 46%, var(--amb-1), transparent 72%),
+        radial-gradient(62vmax 46vmax at 100% 102%, var(--amb-2), transparent 70%),
+        radial-gradient(54vmax 40vmax at 90% -6%, var(--amb-3), transparent 70%);
+      transition: --amb-1 1.6s ease, --amb-2 1.6s ease, --amb-3 1.6s ease;
+      transform: translateZ(0);
+    }
+    html[data-scene="t42"] .ambient {
+      --amb-1: rgba(255, 192, 112, 0.24);
+      --amb-2: rgba(140, 92, 52, 0.46);
+      --amb-3: rgba(216, 185, 110, 0.20);
+    }
+    html[data-scene="pb"] .ambient {
+      --amb-1: rgba(58, 160, 96, 0.30);
+      --amb-2: rgba(231, 169, 47, 0.24);
+      --amb-3: rgba(217, 72, 43, 0.16);
+    }
+    html[data-scene="cf"] .ambient {
+      --amb-1: rgba(222, 92, 38, 0.30);
+      --amb-2: rgba(168, 38, 16, 0.42);
+      --amb-3: rgba(237, 232, 213, 0.09);
+    }
+    html[data-scene="wia"] .ambient {
+      --amb-1: rgba(0, 210, 255, 0.24);
+      --amb-2: rgba(255, 138, 0, 0.24);
+      --amb-3: rgba(0, 229, 255, 0.13);
+    }
+
+    /* JS-only toys (shuffle, "how many of you?", the penalty) vanish without JS. */
+    html:not(.js) .needs-js { display: none !important; }
+
+    .sr-only {
+      position: absolute !important;
+      width: 1px; height: 1px;
+      padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0);
+      white-space: nowrap; border: 0;
+    }
+    .skip {
+      position: absolute; left: 16px; top: -60px; z-index: 50;
+      background: var(--ink); color: var(--graphite);
+      font: 500 13px/1 var(--mono);
+      padding: 12px 16px; border-radius: 6px; text-decoration: none;
+    }
+    .skip:focus { top: 12px; }
+
+    /* Frame focus ring (cards define their own, matched to their surfaces). */
+    .hero :focus-visible, .dock :focus-visible, .site-footer :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* ===== Header ===== */
+    .hero {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 64px 16px 32px;
+      text-align: center;
+    }
+    @media (min-width: 760px) { .hero { padding-top: 76px; } }
     .lang-toggle {
       position: absolute;
-      top: 20px;
-      right: 20px;
-      z-index: 5;
-      display: flex;
+      top: 18px;
+      right: max(16px, env(safe-area-inset-right));
+      display: none; /* needs JS to switch; without it the page simply stays in one language */
       gap: 4px;
-      font-family: 'Jura', sans-serif;
+      font-family: var(--mono);
       font-size: 12px;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
     }
+    .js .lang-toggle { display: flex; }
     .lang-toggle button {
+      min-width: 44px;
+      min-height: 36px;
       background: transparent;
       border: 1px solid transparent;
+      border-radius: 6px;
       color: var(--muted);
-      padding: 4px 8px;
-      font-family: inherit;
-      font-size: inherit;
+      font: inherit;
       letter-spacing: inherit;
       cursor: pointer;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .lang-toggle button:hover,
-    .lang-toggle button:focus-visible {
-      color: var(--cyan);
-      outline: none;
-    }
+    .lang-toggle button:hover { color: var(--ink); }
     .lang-toggle button.active {
-      color: var(--cyan);
-      border-color: var(--cyan-soft);
+      color: var(--ink);
+      border-color: rgba(236, 234, 230, 0.4);
     }
 
-    html, body { background: var(--bg-deep); color: var(--text); min-height: 100vh; }
-    body {
-      font-family: 'Jura', sans-serif;
-      background-color: var(--bg-deep);
-      background-image:
-        radial-gradient(ellipse at 50% 0%,   rgba(255, 138, 0, 0.12), transparent 50%),
-        radial-gradient(ellipse at 50% 100%, rgba(0, 229, 255, 0.09), transparent 55%),
-        url('assets/bg.webp');
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
-      background-repeat: no-repeat;
-    }
-
-    /* Subtle scanlines */
-    body::after {
-      content: "";
-      position: fixed; inset: 0;
-      background: repeating-linear-gradient(
-        180deg,
-        transparent 0, transparent 3px,
-        rgba(0, 229, 255, 0.018) 3px,
-        rgba(0, 229, 255, 0.018) 4px
-      );
-      pointer-events: none;
-      z-index: 10;
-    }
-
-    .page {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 44px 24px 40px;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* ===== Brand header ===== */
-    header {
+    /* ----- Ransom-note wordmark: every letter cut from one of the four games ----- */
+    .wordmark { font-weight: 400; line-height: 1; }
+    .ransom {
       display: flex;
       flex-direction: column;
       align-items: center;
+      gap: 0.16em;
+      font-size: clamp(28px, 8.6vw, 60px);
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ransom .word { display: flex; flex-wrap: nowrap; align-items: center; gap: 0.05em; }
+    @media (min-width: 760px) {
+      .ransom { flex-direction: row; justify-content: center; gap: 0.42em; font-size: clamp(40px, 5.1vw, 66px); }
+    }
+    .rl {
+      display: inline-block;
+      transform: translateY(var(--y, 0)) rotate(var(--r, 0deg));
+      transition: transform 0.45s cubic-bezier(0.3, 1.5, 0.5, 1);
+      filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.5));
+    }
+    .rg {
+      display: block;
+      min-width: 0.7em;
       text-align: center;
-      margin-bottom: 40px;
+      padding: 0.12em 0.13em 0.1em;
+      line-height: 0.92;
     }
-    .brand {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 700;
-      font-size: clamp(22px, 4vw, 32px);
-      letter-spacing: 3px;
-      color: var(--text);
-      text-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+    /* Table 42 — linen with a thin brass double rule / walnut with brass type */
+    .f-t42a .rg, .f-t42b .rg { font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 0.96em; border-radius: 3px; }
+    .f-t42a .rg {
+      background: #EFE6D8; color: #2A211A;
+      box-shadow: inset 0 0 0 1px rgba(176, 141, 70, 0.95), inset 0 0 0 3px #EFE6D8, inset 0 0 0 4px rgba(176, 141, 70, 0.5);
     }
-    .brand .dot { color: var(--orange); }
-    .tagline {
-      margin-top: 9px;
-      font-family: 'Jura', sans-serif;
-      font-weight: 500;
-      font-size: clamp(11px, 1.8vw, 13px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--cyan);
-      opacity: 0.85;
+    .f-t42b .rg { background: linear-gradient(180deg, #6B4F39, #4E3826); color: #D8B96E; box-shadow: inset 0 -0.07em 0 #3C2B1D; }
+    /* Penalty Bluff — torn paper: pitch green with a cream edge / mustard */
+    .f-pba .rg, .f-pbb .rg {
+      font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 1.02em;
+      clip-path: polygon(3% 5%, 97% 0, 100% 93%, 5% 100%, 0 52%);
+      padding-inline: 0.16em;
     }
-    .status {
-      margin-top: 11px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'Jura', sans-serif;
-      font-size: 10px;
-      letter-spacing: 3px;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-    .status .led {
-      width: 7px; height: 7px;
-      background: var(--cyan);
-      border-radius: 50%;
-      box-shadow: 0 0 10px var(--cyan);
-      animation: blink 1.8s infinite;
-    }
-    @keyframes blink { 50% { opacity: 0.3; } }
+    .f-pba .rg { background: #22362D; color: #EFE6D2; box-shadow: inset 0 0 0 0.06em #EFE6D2; }
+    .f-pbb .rg { background: #E7A92F; color: #1C1B19; }
+    /* Crackface — cream / burnt orange with hard ink shadows */
+    .f-cfa .rg, .f-cfb .rg { font-family: 'Black Ops One', Impact, sans-serif; font-weight: 400; font-size: 0.84em; }
+    .f-cfa .rg { background: #EDE8D5; color: #1A1208; box-shadow: 0.08em 0.08em 0 #1A1208; }
+    .f-cfb .rg { background: #B84A1E; color: #EDE8D5; box-shadow: 0.08em 0.08em 0 #1A1208; }
+    /* Who is AI? — black glass, neon cyan / orange */
+    .f-wiaa .rg, .f-wiab .rg { font-family: 'Orbitron', sans-serif; font-weight: 900; font-size: 0.78em; background: #02070c; padding: 0.2em 0.16em 0.17em; }
+    .f-wiaa .rg { color: #00e5ff; text-shadow: 0 0 0.25em rgba(0, 229, 255, 0.7); box-shadow: inset 0 0 0 1px rgba(95, 220, 228, 0.8); }
+    .f-wiab .rg { color: #ff8a00; text-shadow: 0 0 0.25em rgba(255, 138, 0, 0.6); box-shadow: inset 0 0 0 1px rgba(255, 138, 0, 0.6); }
 
-    /* ===== Game card ===== */
-    .game-card {
+    /* With JS the wordmark is wrapped in a button: a tap deals the letters anew. */
+    .ransom-btn {
+      display: block;
+      margin: 0 auto;
+      padding: 6px 8px;
+      background: none;
+      border: 0;
+      border-radius: 10px;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .ransom-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+
+    /* ----- «Сколько вас?» — player-count chips; the answer appears right below ----- */
+    .count {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px 14px;
+    }
+    .count-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .count-chips { display: flex; gap: 6px; }
+    .chip {
+      min-width: 48px;
+      min-height: 40px;
+      padding: 0 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(236, 234, 230, 0.2);
+      border-radius: 8px;
+      color: var(--ink);
+      font: 500 14px/1 var(--mono);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+    .chip:hover { border-color: rgba(236, 234, 230, 0.5); }
+    .chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--graphite); }
+    .count-result {
+      max-width: 560px;
+      margin: 14px auto 0;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .count-result:empty { display: none; }
+    .fit-list { list-style: none; display: grid; gap: 6px; width: max-content; max-width: 100%; margin: 0 auto; }
+    .fit-list a {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 10px;
+      min-height: 36px;
+      padding: 4px 12px 4px 4px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--ink);
+      text-decoration: none;
+      text-align: left;
+      transition: background-color 0.15s ease;
+    }
+    .fit-list a:hover { background: rgba(255, 255, 255, 0.09); }
+    .fit-list img { width: 28px; height: 28px; border-radius: 7px; flex-shrink: 0; }
+    .fit-name { font-weight: 500; white-space: nowrap; }
+    .fit-note { color: var(--muted); }
+    .count-reset {
+      margin-top: 8px;
+      min-height: 32px;
+      padding: 0 10px;
+      background: none;
+      border: 0;
+      color: var(--faint);
+      font: 400 11px/1 var(--mono);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .count-reset:hover { color: var(--ink); }
+    @media (max-width: 400px) {
+      .chip { min-width: 44px; padding: 0 6px; font-size: 13px; }
+      .count-chips { gap: 5px; }
+    }
+
+    /* ===== Layout: dock rail + cards ===== */
+    .layout { position: relative; z-index: 1; }
+    .cards { max-width: 720px; margin: 0 auto; padding: 0 16px; }
+
+    /* ----- Icon dock (quick nav). Phone/tablet: sticky bar; desktop: sticky rail. ----- */
+    .dock {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin-bottom: 48px;
+      padding: 6px 12px;
+      background: var(--graphite);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .dock-title { font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--faint); }
+    .dock-list { list-style: none; display: flex; justify-content: center; gap: 4px; max-width: 560px; margin: 0 auto; }
+    .dock-list li { flex: 1; }
+    .dock-item {
       position: relative;
-      border: 1.5px solid var(--panel-border);
-      background: var(--panel-bg);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      padding: 40px 32px 32px;
-      box-shadow:
-        0 0 32px rgba(0, 229, 255, 0.18),
-        inset 0 0 50px rgba(0, 229, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 5px 4px 9px;
+      border-radius: 10px;
+      color: var(--ink);
+      text-decoration: none;
+      transition: background-color 0.2s ease;
+    }
+    .dock-item img {
+      width: 34px; height: 34px;
+      flex-shrink: 0;
+      display: block;
+      border-radius: 9px;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease;
+    }
+    .dock-item::after {
+      content: "";
+      position: absolute;
+      left: 32%; right: 32%; bottom: 2px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--c);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .dock-item:hover { background-color: rgba(255, 255, 255, 0.05); }
+    .dock-item[aria-current="true"]::after { transform: scaleX(1); }
+    .dock-item { transition: background-color 0.2s ease, opacity 0.25s ease; }
+    .dock-item.is-off { opacity: 0.32; }
+    .dock-item.is-off:hover, .dock-item.is-off:focus-visible { opacity: 1; }
+    .dock-text { display: flex; flex-direction: column; min-width: 0; text-align: left; }
+    .dock-sub { display: none; }
+    .dock-name { white-space: nowrap; }
+    .n-t42 { font-family: 'PT Serif', Georgia, serif; font-weight: 700; font-size: 16px; color: #EFE6D8; }
+    .n-pb { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 0.5px; color: #EFE6D2; }
+    .n-cf { font-family: 'Black Ops One', sans-serif; font-size: 14px; color: #EDE8D5; }
+    .n-wia { font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 0.5px; color: #e7fcff; }
+    .n-wia .q { color: #ff8a00; }
+    /* phones: icons only (names stay for screen readers) */
+    @media (max-width: 719px) {
+      .dock .dock-title { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .dock .dock-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    }
+    @media (min-width: 720px) and (max-width: 1079px) {
+      .dock-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+      .dock-list { max-width: 720px; }
+      .dock-item img { width: 32px; height: 32px; border-radius: 8px; }
+    }
+
+    /* desktop: two columns — a sticky rail of games next to the cards */
+    @media (min-width: 1080px) {
+      .layout {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 24px;
+        display: grid;
+        grid-template-columns: 256px minmax(0, 744px);
+        justify-content: center;
+        column-gap: 64px;
+      }
+      .cards { max-width: none; margin: 0; padding: 0; }
+      .dock {
+        top: 28px;
+        align-self: start;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+      }
+      .dock-title { display: block; padding: 0 0 14px 14px; }
+      .dock-list { flex-direction: column; gap: 4px; max-width: none; }
+      .dock-item { justify-content: flex-start; gap: 14px; padding: 10px 12px 10px 14px; min-height: 0; }
+      .dock-item img { width: 46px; height: 46px; border-radius: 11px; }
+      .dock-item::after { left: 0; right: auto; top: 14px; bottom: 14px; width: 3px; height: auto; transform: scaleY(0); }
+      .dock-item[aria-current="true"] {
+        background-color: rgba(255, 255, 255, 0.055);
+        background-color: color-mix(in srgb, var(--c) 13%, rgba(255, 255, 255, 0.03));
+      }
+      .dock-item[aria-current="true"]::after { transform: scaleY(1); }
+      .dock-item:hover img { transform: translateX(2px) rotate(-3deg); }
+      .dock-sub { display: block; margin-top: 5px; font-size: 11px; line-height: 1.35; color: var(--muted); white-space: normal; text-wrap: balance; }
+      .site-footer { grid-column: 2; }
+    }
+
+    .cards > section { scroll-margin-top: 14px; }
+    @media (min-width: 1080px) { .cards > section { scroll-margin-top: 16px; } }
+    /* Keyboard focus and anchors never land under the sticky dock (phones/tablets). */
+    html { scroll-padding-top: 80px; }
+    @media (min-width: 1080px) { html { scroll-padding-top: 24px; } }
+
+    /* «Сколько вас?»: games that don't fit step back into the shadow (hover/focus brings them back). */
+    .cards > section { transition: opacity 0.3s ease; }
+    .cards > section.is-dim { opacity: 0.38; }
+    .cards > section.is-dim:hover, .cards > section.is-dim:focus-within { opacity: 1; }
+
+    /* Cards: a little less side padding on narrow phones (internal styles unchanged). */
+    @media (max-width: 480px) {
+      .t42-face { padding: 42px 22px 28px !important; }
+      .pb-card .pb-paper, .cf-card, .wia-card { padding: 38px 22px 28px !important; }
+      .pb-head, .cf-head, .card-head, .t42-head { gap: 16px !important; }
+    }
+
+    /* ================================================================
+       TABLE 42 — its own brand: «вечерняя гостиная». Linen paper with a
+       thin brass double rule, a walnut plank edge, lamp light from above,
+       PT Serif, brass plaques with dark engraved text (matte).
+       ================================================================ */
+    .t42-card {
+      --t42-linen: #EFE6D8;
+      --t42-linen-deep: #E4D7C3;
+      --t42-sepia: #2A211A;
+      --t42-sepia-soft: #5D5245;
+      --t42-walnut-light: #6B4F39;
+      --t42-walnut: #5C4433;
+      --t42-walnut-deep: #4E3826;
+      --t42-walnut-dark: #3C2B1D;
+      --t42-brass: #B08D46;
+      --t42-brass-light: #D8B96E;
+      --t42-brass-dark: #8A6A28;
+      --t42-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      position: relative;
+      margin-bottom: 72px;
+      border-radius: 6px;
+      box-shadow: 0 30px 50px -22px rgba(0, 0, 0, 0.8), 0 0 60px -10px rgba(255, 214, 150, 0.10);
+    }
+    .t42-face {
+      position: relative;
+      border-radius: 6px 6px 0 0;
+      background:
+        radial-gradient(110% 55% at 50% -8%, rgba(255, 214, 150, 0.42), transparent 62%),
+        repeating-linear-gradient(0deg, rgba(93, 82, 69, 0.035) 0 1px, transparent 1px 3px),
+        repeating-linear-gradient(90deg, rgba(93, 82, 69, 0.03) 0 1px, transparent 1px 4px),
+        var(--t42-linen);
+      color: var(--t42-sepia);
+      padding: 48px 38px 32px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 22px;
     }
-    .game-card::before {
-      content: "GAME :: 01";
+    .t42-face::before, .t42-face::after {
+      content: "";
       position: absolute;
-      top: -14px; left: 28px;
-      background: var(--bg-deep);
-      padding: 0 12px;
-      font-family: 'Jura', sans-serif;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 5px;
-      color: var(--cyan);
+      pointer-events: none;
+      border: 1px solid var(--t42-brass);
+      border-radius: 3px;
+    }
+    .t42-face::before { inset: 9px; opacity: 0.8; }
+    .t42-face::after { inset: 13px; opacity: 0.38; }
+    /* walnut plank edge (торец) */
+    .t42-edge {
+      height: 14px;
+      border-radius: 0 0 6px 6px;
+      background:
+        repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.09) 0 1px, transparent 1px 3px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05), transparent 30%, rgba(0, 0, 0, 0.08) 60%, transparent),
+        linear-gradient(180deg, var(--t42-walnut-light), var(--t42-walnut-deep) 55%, var(--t42-walnut-dark));
+    }
+    .t42-plaque {
+      position: absolute;
+      top: -13px; left: 28px;
+      z-index: 2;
+      background: var(--t42-brass);
+      color: var(--t42-sepia);
+      padding: 7px 20px;
+      border-radius: 3px;
+      font: 700 11px/1 var(--t42-sans);
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(243, 235, 221, 0.3);
+      box-shadow: inset 0 0 0 1px rgba(42, 33, 26, 0.28), inset 0 1px 0 rgba(243, 235, 221, 0.3), 0 4px 8px -3px rgba(0, 0, 0, 0.55);
+    }
+    .t42-plaque::before, .t42-plaque::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      width: 4px; height: 4px;
+      margin-top: -2px;
+      border-radius: 50%;
+      background: var(--t42-brass-dark);
+      box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.3);
+    }
+    .t42-plaque::before { left: 7px; }
+    .t42-plaque::after { right: 7px; }
+
+    /* dice — tap to roll; they always land on 4 and 2 */
+    .t42-dice {
+      position: absolute;
+      top: -22px; right: 24px;
+      z-index: 2;
+      display: flex;
+      gap: 5px;
+      padding: 4px;
+      background: none;
+      border: 0;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button.t42-dice { cursor: pointer; }
+    button.t42-dice:focus-visible { outline: 2px solid var(--t42-brass-light); outline-offset: 2px; }
+    .die { width: 36px; height: 36px; display: block; filter: drop-shadow(0 5px 3px rgba(0, 0, 0, 0.45)); }
+    .die--ivory { transform: translate(0, 0) rotate(-9deg); }
+    .die--coal { transform: translate(0, 5px) rotate(8deg); }
+    .die--ivory .body { fill: #F3EBDD; stroke: #CBBBA0; stroke-width: 1; }
+    .die--ivory .pips { fill: #2A211A; }
+    .die--coal .body { fill: #34302C; stroke: #1E1B18; stroke-width: 1; }
+    .die--coal .pips { fill: #EFE6D8; }
+    @media (hover: hover) {
+      button.t42-dice:hover .die--ivory { transform: translate(0, -3px) rotate(-14deg); }
+      button.t42-dice:hover .die--coal { transform: translate(0, 2px) rotate(12deg); }
+      .die { transition: transform 0.2s ease; }
     }
 
-    .card-head {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .card-head .icon-wrap {
-      position: relative;
+    .t42-head { display: flex; align-items: center; gap: 22px; }
+    .t42-icon {
       flex-shrink: 0;
       width: clamp(96px, 22vw, 132px);
+      height: auto;
       aspect-ratio: 1;
-    }
-    .card-head .icon-wrap::before {
-      content: "";
-      position: absolute; inset: -6px;
-      background: radial-gradient(circle, rgba(255, 138, 0, 0.42), transparent 70%);
-      filter: blur(12px);
-      z-index: 0;
-    }
-    .card-head img {
-      position: relative;
-      width: 100%; height: 100%;
       display: block;
       border-radius: 22px;
-      box-shadow: 0 6px 24px rgba(0,0,0,0.55);
-      z-index: 1;
+      box-shadow: 0 12px 18px -10px rgba(60, 43, 29, 0.75), 0 0 0 1px rgba(60, 43, 29, 0.25);
     }
-    .card-head .titles {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      min-width: 0;
-    }
-    .card-head .game-title {
-      font-family: 'Orbitron', sans-serif;
-      font-weight: 900;
-      font-size: clamp(28px, 6vw, 44px);
+    .t42-titles { flex: 1; min-width: 0; }
+    .t42-title {
+      font-family: 'PT Serif', Georgia, serif;
+      font-weight: 700;
+      font-size: clamp(36px, 7.6vw, 58px);
       line-height: 1;
-      color: var(--text);
-      text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
-      white-space: nowrap;
+      letter-spacing: -0.5px;
+      color: var(--t42-sepia);
     }
-    .card-head .game-title .q { color: var(--orange); text-shadow: 0 0 18px rgba(255, 138, 0, 0.55); }
-    .card-head .game-subtitle {
-      margin-top: 4px;
-      font-family: 'Jura', sans-serif;
-      font-weight: 500;
-      font-size: clamp(12px, 2.4vw, 15px);
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--cyan);
+    .t42-subtitle {
+      margin-top: 10px;
+      font-family: 'PT Serif', Georgia, serif;
+      font-size: clamp(16px, 3.3vw, 21px);
+      line-height: 1.25;
+      color: var(--t42-sepia-soft);
+      text-wrap: balance;
     }
-
-    .divider {
-      height: 1px;
-      background: linear-gradient(90deg, transparent, var(--cyan-soft), transparent);
-      opacity: 0.5;
+    .t42-divider { display: flex; align-items: center; gap: 8px; color: var(--t42-brass); }
+    .t42-divider .ln { flex: 1; height: 1px; background: currentColor; }
+    .t42-divider .dt { width: 3px; height: 3px; border-radius: 50%; background: currentColor; }
+    .t42-divider .dm {
+      width: 10px; height: 10px;
+      border: 1px solid currentColor;
+      background: currentColor;
+      box-shadow: inset 0 0 0 2px var(--t42-linen);
+      transform: rotate(45deg);
     }
-
-    .features {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .feat {
+    .t42-features { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .t42-feat {
       display: flex;
       align-items: baseline;
-      gap: 12px;
-      font-family: 'Jura', sans-serif;
-      font-weight: 500;
-      font-size: clamp(15px, 3.2vw, 18px);
-      line-height: 1.3;
-      color: var(--text);
+      gap: 13px;
+      font-family: 'PT Serif', Georgia, serif;
+      font-size: clamp(15px, 3.1vw, 18px);
+      line-height: 1.4;
+      color: var(--t42-sepia-soft);
     }
-    .feat .arrow { color: var(--cyan); font-weight: 700; flex-shrink: 0; }
-    .feat b { color: var(--cyan); font-weight: 700; }
-
-    /* ===== CTA links ===== */
-    .links {
-      display: flex;
-      flex-direction: row;
-      gap: 12px;
+    .t42-feat::before {
+      content: "";
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      background: var(--t42-brass);
+      transform: translateY(-0.22em) rotate(45deg);
     }
-    .cta {
+    .t42-feat b { color: var(--t42-sepia); font-weight: 700; }
+    .t42-links { display: flex; gap: 14px; margin-top: 4px; }
+    .t42-cta {
       flex: 1;
       min-width: 0;
       display: flex;
       align-items: center;
-      gap: 16px;
-      padding: 14px 18px;
+      gap: 14px;
+      padding: 10px 14px 10px 10px;
+      border-radius: 6px;
       text-decoration: none;
-      color: var(--text);
-      border: 1.5px solid var(--cyan-soft);
-      background: rgba(0, 15, 22, 0.55);
-      box-shadow: 0 0 16px rgba(0, 229, 255, 0.1);
-      transition: box-shadow 0.18s ease, background 0.18s ease, transform 0.18s ease;
+      color: var(--t42-sepia);
+      /* a matte, flat brass plate with an engraved inner rule — never shiny casino gold */
+      background: var(--t42-brass);
+      border: 1px solid var(--t42-brass-dark);
+      box-shadow: inset 0 0 0 3px var(--t42-brass), inset 0 0 0 4px rgba(138, 106, 40, 0.6), 0 3px 0 var(--t42-walnut-dark), 0 10px 16px -10px rgba(0, 0, 0, 0.6);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
     }
-    .cta:hover, .cta:focus-visible {
-      background: rgba(0, 229, 255, 0.08);
-      box-shadow: 0 0 26px rgba(0, 229, 255, 0.28);
-      transform: translateY(-1px);
-      outline: none;
+    .t42-cta:hover {
+      background: #BA9850;
+      transform: translateY(2px);
+      box-shadow: inset 0 0 0 3px #BA9850, inset 0 0 0 4px rgba(138, 106, 40, 0.6), 0 1px 0 var(--t42-walnut-dark), 0 6px 10px -8px rgba(0, 0, 0, 0.6);
     }
-    .cta .badge {
-      width: 52px; height: 52px;
-      border-radius: 12px;
-      overflow: hidden;
+    .t42-cta:focus-visible { outline: 2px solid var(--t42-sepia); outline-offset: 3px; }
+    .t42-badge {
+      width: 46px; height: 46px;
       flex-shrink: 0;
+      border-radius: 9px;
+      overflow: hidden;
       background: #fff;
-      box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+      box-shadow: 0 0 0 1px rgba(42, 33, 26, 0.3);
     }
-    .cta .badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .cta .meta { display: flex; flex-direction: column; min-width: 0; }
-    .cta .lbl {
-      font-family: 'Jura', sans-serif;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: var(--muted);
+    .t42-badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .t42-val {
+      font: 700 14px/1 var(--t42-sans);
+      letter-spacing: 2.5px;
       text-transform: uppercase;
-    }
-    .cta .val {
-      font-family: 'Orbitron', sans-serif;
-      font-size: clamp(16px, 3.2vw, 20px);
-      font-weight: 700;
-      color: var(--text);
-      margin-top: 2px;
       white-space: nowrap;
+      text-shadow: 0 1px 0 rgba(243, 235, 221, 0.35);
     }
-    /* Phones: side-by-side store buttons get too narrow and the labels
-       wrap — stack them full-width so each sits on one line. */
+    .t42-footer-links {
+      align-self: center;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 20px;
+    }
+    .t42-footer-links a {
+      display: inline-block;
+      padding: 4px 0;
+      font: 600 12px/1.6 var(--t42-sans);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--t42-sepia-soft);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .t42-footer-links a.t42-site { color: var(--t42-walnut); font-weight: 700; }
+    .t42-footer-links a:hover { color: var(--t42-sepia); border-color: var(--t42-brass); }
+    .t42-footer-links a:focus-visible { outline: 2px solid var(--t42-sepia); outline-offset: 2px; }
     @media (max-width: 560px) {
-      .links { flex-direction: column; }
+      .t42-links { flex-direction: column; }
     }
 
     /* ===== Penalty Bluff card (own brand: cut paper — pitch-green paper with a
@@ -339,10 +703,9 @@
       --pb-mustard: #E7A92F;
       --pb-cut: polygon(0 1.4%, 2.2% 0, 97% 0.6%, 100% 2.6%, 99.4% 97.4%, 97.6% 100%, 1.8% 99.2%, 0.4% 96.8%);
       position: relative;
-      margin-bottom: 56px;
+      margin-bottom: 72px;
       filter: drop-shadow(7px 8px 0 var(--pb-ink));
     }
-    /* The cream edge: the outer sheet shows 4px around the green one. */
     .pb-card .pb-edge {
       background: var(--pb-cream);
       clip-path: var(--pb-cut);
@@ -359,7 +722,6 @@
       flex-direction: column;
       gap: 22px;
     }
-    /* Tilted mustard sticker — like the game's paper labels. */
     .pb-card .pb-tag {
       position: absolute;
       top: -16px; left: 24px;
@@ -371,17 +733,15 @@
       font-family: 'Oswald', sans-serif;
       font-weight: 700;
       font-size: 14px;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
       clip-path: polygon(0 6%, 4% 0, 97% 4%, 100% 92%, 95% 100%, 2% 96%);
     }
-    .pb-card .pb-head {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .pb-card .pb-head { display: flex; align-items: center; gap: 20px; }
     .pb-card .pb-icon {
       flex-shrink: 0;
       width: clamp(96px, 22vw, 132px);
+      height: auto;
       aspect-ratio: 1;
       display: block;
       border-radius: 22px;
@@ -406,6 +766,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--pb-mustard);
+      text-wrap: balance;
     }
     .pb-card .pb-divider {
       height: 3px;
@@ -413,11 +774,7 @@
       opacity: 0.85;
       clip-path: polygon(0 0, 100% 30%, 99% 100%, 1% 70%);
     }
-    .pb-card .pb-features {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .pb-card .pb-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .pb-card .pb-feat {
       display: flex;
       align-items: baseline;
@@ -430,11 +787,7 @@
     }
     .pb-card .pb-feat .pb-arrow { color: var(--pb-tomato); flex-shrink: 0; }
     .pb-card .pb-feat b { color: var(--pb-mustard); font-weight: 700; }
-    .pb-card .pb-links {
-      display: flex;
-      flex-direction: row;
-      gap: 14px;
-    }
+    .pb-card .pb-links { display: flex; flex-direction: row; gap: 14px; }
     .pb-card .pb-cta {
       flex: 1;
       min-width: 0;
@@ -452,16 +805,8 @@
     .pb-card .pb-cta:hover, .pb-card .pb-cta:focus-visible {
       transform: translate(3px, 3px);
       box-shadow: 2px 2px 0 var(--pb-ink);
-      outline: none;
     }
-    .pb-card .pb-cta--disabled,
-    .pb-card .pb-cta--disabled:hover {
-      background: var(--pb-cream-dim);
-      opacity: 0.6;
-      cursor: default;
-      transform: none;
-      box-shadow: 5px 5px 0 var(--pb-ink);
-    }
+    .pb-card .pb-cta:focus-visible { outline: 3px solid var(--pb-cream); outline-offset: 4px; }
     .pb-card .pb-cta .pb-badge {
       width: 46px; height: 46px;
       flex-shrink: 0;
@@ -471,17 +816,6 @@
     }
     .pb-card .pb-cta .pb-badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .pb-card .pb-cta .pb-meta { display: flex; flex-direction: column; min-width: 0; }
-    .pb-card .pb-cta .pb-lbl {
-      font-family: 'Rubik', sans-serif;
-      font-weight: 700;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(28, 27, 25, 0.7);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .pb-card .pb-cta .pb-val {
       font-family: 'Oswald', sans-serif;
       font-weight: 700;
@@ -490,21 +824,23 @@
       color: var(--pb-ink);
       white-space: nowrap;
     }
-    /* Phones: side-by-side store buttons get too narrow — stack them. */
     @media (max-width: 560px) {
       .pb-card .pb-links { flex-direction: column; }
     }
     .pb-card .pb-footer-links {
       align-self: center;
       display: flex;
-      gap: 18px;
+      gap: 6px 18px;
       flex-wrap: wrap;
       justify-content: center;
     }
     .pb-card .pb-footer-links a {
+      display: inline-block;
+      padding: 4px 0;
       font-family: 'Rubik', sans-serif;
       font-weight: 700;
       font-size: 12px;
+      line-height: 1.6;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--pb-cream-dim);
@@ -512,9 +848,76 @@
       transition: color 0.15s ease;
     }
     .pb-card .pb-footer-links a.pb-site { color: var(--pb-mustard); }
-    .pb-card .pb-footer-links a:hover, .pb-card .pb-footer-links a:focus-visible {
-      color: var(--pb-cream);
-      outline: none;
+    .pb-card .pb-footer-links a:hover { color: var(--pb-cream); }
+    .pb-card .pb-footer-links a:focus-visible { color: var(--pb-cream); outline: 2px solid var(--pb-cream); outline-offset: 2px; }
+
+    /* --- A one-tap penalty, in the card's own cut paper. The keeper picks in
+       secret too and, like the in-game AI, leans on the side you favour. --- */
+    .pb-card .pk {
+      background: #18281F;
+      clip-path: polygon(0 6%, 2.5% 0, 98% 4%, 100% 94%, 96.5% 100%, 1% 96%);
+      padding: 12px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .pk-top { display: flex; justify-content: space-between; align-items: baseline; gap: 4px 12px; flex-wrap: wrap; }
+    .pk-title {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--pb-mustard);
+    }
+    .pk-score {
+      font-family: 'Rubik', sans-serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--pb-cream-dim);
+      white-space: nowrap;
+    }
+    .pk-score b { font-family: 'Oswald', sans-serif; font-size: 18px; color: var(--pb-cream); letter-spacing: 0; padding: 0 2px; }
+    .pk-row { display: flex; align-items: center; gap: 10px; }
+    .pk-btn {
+      flex: 0 0 auto;
+      min-width: 48px;
+      min-height: 46px;
+      padding: 0 12px;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1.5px; text-transform: uppercase;
+      background: var(--pb-cream); color: var(--pb-ink);
+      border: 3px solid var(--pb-ink); box-shadow: 4px 4px 0 var(--pb-ink);
+      cursor: pointer;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+    .pk-btn:hover { background: #fff8e8; }
+    .pk-btn:active { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--pb-ink); }
+    .pk-btn:focus-visible { outline: 3px solid var(--pb-mustard); outline-offset: 3px; }
+    /* phones: arrows only (the words stay for screen readers) */
+    @media (max-width: 480px) { .pk-btn .pk-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } }
+    .pk-stage { position: relative; flex: 1 1 auto; min-width: 0; }
+    .pk-goal { display: block; width: 100%; max-width: 210px; height: auto; margin: 0 auto; overflow: visible; }
+    .pk-keeper, .pk-ball { transform-box: fill-box; transform-origin: 50% 50%; transition: transform 0.38s cubic-bezier(.2,.75,.3,1); }
+    .pk[data-dive="L"] .pk-keeper { transform: translate(-36px, 4px) rotate(-64deg); }
+    .pk[data-dive="R"] .pk-keeper { transform: translate(36px, 4px) rotate(64deg); }
+    .pk[data-shot="L"] .pk-ball { transform: translate(-56px, -58px) scale(0.72); }
+    .pk[data-shot="R"] .pk-ball { transform: translate(56px, -58px) scale(0.72); }
+    .pk[data-shot="L"][data-result="save"] .pk-ball { transform: translate(-40px, -36px) scale(0.78); }
+    .pk[data-shot="R"][data-result="save"] .pk-ball { transform: translate(40px, -36px) scale(0.78); }
+    .pk.pk-snap .pk-keeper, .pk.pk-snap .pk-ball { transition: none; }
+    /* the verdict lands on the crossbar, so the dive and the ball stay visible */
+    .pk-stamp {
+      position: absolute; left: 0; right: 0; top: -10px; display: flex; justify-content: center; pointer-events: none;
+      filter: drop-shadow(3px 3px 0 #1C1B19);
+    }
+    .pk-stamp > span {
+      display: none;
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2px; line-height: 1;
+      padding: 4px 10px 5px; color: var(--pb-ink);
+      transform: rotate(-7deg);
+      clip-path: polygon(0 8%, 5% 0, 97% 5%, 100% 90%, 94% 100%, 2% 95%);
+    }
+    .pk-stamp .pk-s-goal { background: var(--pb-mustard); }
+    .pk-stamp .pk-s-save { background: var(--pb-tomato); color: var(--pb-cream); }
+    .pk[data-result="goal"] .pk-s-goal, .pk[data-result="save"] .pk-s-save { display: block; animation: pk-pop 0.22s ease-out; }
+    @keyframes pk-pop { from { transform: rotate(-7deg) scale(1.5); opacity: 0; } to { transform: rotate(-7deg) scale(1); opacity: 1; } }
+    .pk-msg {
+      font-family: 'Rubik', sans-serif; font-weight: 500; font-size: 13px; line-height: 1.35;
+      color: var(--pb-cream-dim); text-align: center; min-height: 1.35em;
     }
 
     /* ===== Crackface card (own brand: cream cards, burnt-orange, hard square shadows) ===== */
@@ -524,7 +927,7 @@
       --cf-orange: #B84A1E;
       --cf-accent: #C4380A;
       position: relative;
-      margin-bottom: 56px;
+      margin-bottom: 72px;
       background: var(--cf-cream);
       color: var(--cf-ink);
       padding: 40px 32px 32px;
@@ -533,7 +936,6 @@
       flex-direction: column;
       gap: 22px;
     }
-    /* Tilted brand tag — echoes the in-game TiltedContainer. */
     .cf-card .cf-tag {
       position: absolute;
       top: -16px; left: 24px;
@@ -544,16 +946,14 @@
       font-family: 'Russo One', sans-serif;
       font-size: 13px;
       letter-spacing: 3px;
+      text-transform: uppercase;
       box-shadow: 3px 3px 0 var(--cf-ink);
     }
-    .cf-card .cf-head {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
+    .cf-card .cf-head { display: flex; align-items: center; gap: 20px; }
     .cf-card .cf-icon {
       flex-shrink: 0;
       width: clamp(96px, 22vw, 132px);
+      height: auto;
       aspect-ratio: 1;
       display: block;
       box-shadow: 5px 5px 0 var(--cf-ink);
@@ -561,27 +961,22 @@
     .cf-card .cf-titles { flex: 1; min-width: 0; }
     .cf-card .cf-title {
       font-family: 'Black Ops One', cursive;
+      font-weight: 400;
       font-size: clamp(30px, 6.4vw, 46px);
       line-height: 1;
       color: var(--cf-ink);
     }
     .cf-card .cf-subtitle {
       margin-top: 8px;
+      text-wrap: balance;
       font-family: 'Russo One', sans-serif;
       font-size: clamp(12px, 2.4vw, 15px);
       letter-spacing: 1.5px;
       text-transform: uppercase;
       color: var(--cf-accent);
     }
-    .cf-card .cf-divider {
-      height: 3px;
-      background: var(--cf-ink);
-    }
-    .cf-card .cf-features {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
+    .cf-card .cf-divider { height: 3px; background: var(--cf-ink); }
+    .cf-card .cf-features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
     .cf-card .cf-feat {
       display: flex;
       align-items: baseline;
@@ -593,11 +988,7 @@
     }
     .cf-card .cf-feat .cf-arrow { color: var(--cf-orange); flex-shrink: 0; }
     .cf-card .cf-feat b { color: var(--cf-accent); font-weight: 400; }
-    .cf-card .cf-links {
-      display: flex;
-      flex-direction: row;
-      gap: 12px;
-    }
+    .cf-card .cf-links { display: flex; flex-direction: row; gap: 12px; }
     .cf-card .cf-cta {
       flex: 1;
       min-width: 0;
@@ -615,15 +1006,8 @@
     .cf-card .cf-cta:hover, .cf-card .cf-cta:focus-visible {
       transform: translate(3px, 3px);
       box-shadow: 2px 2px 0 var(--cf-ink);
-      outline: none;
     }
-    .cf-card .cf-cta--disabled,
-    .cf-card .cf-cta--disabled:hover {
-      opacity: 0.55;
-      cursor: default;
-      transform: none;
-      box-shadow: 5px 5px 0 var(--cf-ink);
-    }
+    .cf-card .cf-cta:focus-visible { outline: 3px solid var(--cf-ink); outline-offset: 4px; }
     .cf-card .cf-cta .cf-badge {
       width: 46px; height: 46px;
       flex-shrink: 0;
@@ -633,16 +1017,6 @@
     }
     .cf-card .cf-cta .cf-badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
     .cf-card .cf-cta .cf-meta { display: flex; flex-direction: column; min-width: 0; }
-    .cf-card .cf-cta .cf-lbl {
-      font-family: 'Russo One', sans-serif;
-      font-size: 10px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: rgba(237, 232, 213, 0.75);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
     .cf-card .cf-cta .cf-val {
       font-family: 'Russo One', sans-serif;
       font-size: clamp(14px, 3.2vw, 18px);
@@ -650,267 +1024,568 @@
       color: var(--cf-cream);
       white-space: nowrap;
     }
-    /* Phones: side-by-side store buttons get too narrow and the labels
-       wrap — stack them full-width so each sits on one line. */
     @media (max-width: 560px) {
       .cf-card .cf-links { flex-direction: column; }
     }
-    /* Per-card legal link (one entry → its Privacy + Terms hub). */
     .cf-card .cf-legal {
-      align-self: center;
+      display: inline-block;
+      padding: 4px 0;
       font-family: 'Russo One', sans-serif;
       font-size: 12px;
+      line-height: 1.6;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--cf-ink);
       text-decoration: none;
       transition: color 0.15s ease;
     }
-    .cf-card .cf-legal:hover, .cf-card .cf-legal:focus-visible {
-      color: var(--cf-accent);
-      outline: none;
-    }
-    /* Footer row: official site link + legal hub side by side. */
+    .cf-card .cf-legal:hover { color: var(--cf-accent); }
+    .cf-card .cf-legal:focus-visible { outline: 2px solid var(--cf-ink); outline-offset: 2px; }
     .cf-card .cf-footer-links {
       align-self: center;
       display: flex;
-      gap: 18px;
+      gap: 6px 18px;
       flex-wrap: wrap;
       justify-content: center;
+      text-align: center;
     }
     .cf-card .cf-site { color: var(--cf-accent); }
-    .cf-card .cf-site:hover, .cf-card .cf-site:focus-visible { color: var(--cf-ink); }
-    /* Per-card legal link for the cyberpunk (Who is AI?) card. */
-    .game-card .card-legal {
+    .cf-card .cf-site:hover { color: var(--cf-ink); }
+
+    /* ===== Who is AI? card (own brand: cyberpunk glass, cyan + orange, Orbitron/Jura) ===== */
+    .wia-card {
+      --wia-bg-deep: #02070c;
+      --wia-cyan: #00e5ff;
+      --wia-cyan-soft: #56f0e6;
+      --wia-orange: #ff8a00;
+      --wia-text: #e7fcff;
+      --wia-muted: #97b4bc;
+      position: relative;
+      margin-bottom: 40px;
+      border: 1.5px solid #5fdce4;
+      /* opaque instead of backdrop blur: nothing to blur behind it but a soft gradient */
+      background:
+        repeating-linear-gradient(180deg, transparent 0 3px, rgba(0, 229, 255, 0.018) 3px 4px),
+        rgba(7, 19, 26, 0.9);
+      color: var(--wia-text);
+      padding: 40px 32px 32px;
+      box-shadow: 0 0 32px rgba(0, 229, 255, 0.18), inset 0 0 50px rgba(0, 229, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .wia-card .card-head { display: flex; align-items: center; gap: 20px; }
+    .wia-card .icon-wrap {
+      position: relative;
+      flex-shrink: 0;
+      width: clamp(96px, 22vw, 132px);
+      aspect-ratio: 1;
+    }
+    .wia-card .icon-wrap::before {
+      content: "";
+      position: absolute; inset: -6px;
+      background: radial-gradient(circle, rgba(255, 138, 0, 0.42), transparent 70%);
+      filter: blur(12px);
+      z-index: 0;
+    }
+    .wia-card .icon-wrap img {
+      position: relative;
+      width: 100%; height: 100%;
+      display: block;
+      border-radius: 22px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+    .wia-card .titles { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .wia-card .game-title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: clamp(28px, 6vw, 44px);
+      line-height: 1;
+      color: var(--wia-text);
+      text-shadow: 0 0 18px rgba(0, 229, 255, 0.45);
+      white-space: nowrap;
+    }
+    .wia-card .game-title .q { color: var(--wia-orange); text-shadow: 0 0 18px rgba(255, 138, 0, 0.55); }
+    .wia-card .game-subtitle {
+      margin-top: 4px;
+      text-wrap: balance;
+      font-family: 'Jura', sans-serif;
+      font-weight: 500;
+      font-size: clamp(12px, 2.4vw, 15px);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--wia-cyan);
+    }
+    .wia-card .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--wia-cyan-soft), transparent);
+      opacity: 0.5;
+    }
+    .wia-card .features { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .wia-card .feat {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      font-family: 'Jura', sans-serif;
+      font-weight: 500;
+      font-size: clamp(15px, 3.2vw, 18px);
+      line-height: 1.3;
+      color: var(--wia-text);
+    }
+    .wia-card .feat .arrow { color: var(--wia-cyan); font-weight: 700; flex-shrink: 0; }
+    .wia-card .feat b { color: var(--wia-cyan); font-weight: 700; }
+    .wia-card .links { display: flex; flex-direction: row; gap: 12px; }
+    .wia-card .cta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      text-decoration: none;
+      color: var(--wia-text);
+      border: 1.5px solid var(--wia-cyan-soft);
+      background: rgba(0, 15, 22, 0.55);
+      box-shadow: 0 0 16px rgba(0, 229, 255, 0.1);
+      transition: box-shadow 0.18s ease, background 0.18s ease, transform 0.18s ease;
+    }
+    .wia-card .cta:hover, .wia-card .cta:focus-visible {
+      background: rgba(0, 229, 255, 0.08);
+      box-shadow: 0 0 26px rgba(0, 229, 255, 0.28);
+      transform: translateY(-1px);
+    }
+    .wia-card .cta:focus-visible { outline: 2px solid var(--wia-orange); outline-offset: 3px; }
+    .wia-card .cta .badge {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.22);
+    }
+    .wia-card .cta .badge img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .wia-card .cta .meta { display: flex; flex-direction: column; min-width: 0; }
+    .wia-card .cta .val {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(16px, 3.2vw, 20px);
+      font-weight: 700;
+      color: var(--wia-text);
+      margin-top: 2px;
+      white-space: nowrap;
+    }
+    @media (max-width: 560px) {
+      .wia-card .links { flex-direction: column; }
+    }
+    @media (max-width: 359px) {
+      .wia-card .game-title { font-size: 24px; }
+      .wia-card .icon-wrap, .t42-icon, .pb-card .pb-icon, .cf-card .cf-icon { width: 80px; }
+    }
+    .wia-card .card-legal {
       align-self: center;
+      text-align: center;
+      padding: 4px 0;
       font-family: 'Jura', sans-serif;
       font-size: 12px;
+      line-height: 1.6;
       letter-spacing: 3px;
       text-transform: uppercase;
-      color: var(--muted);
+      color: var(--wia-muted);
       text-decoration: none;
       border-bottom: 1px dashed transparent;
       transition: color 0.15s ease, border-color 0.15s ease;
     }
-    .game-card .card-legal:hover, .game-card .card-legal:focus-visible {
-      color: var(--cyan);
-      border-color: var(--cyan);
-      outline: none;
+    .wia-card .card-legal:hover { color: var(--wia-cyan); border-color: var(--wia-cyan); }
+    .wia-card .card-legal:focus-visible { color: var(--wia-cyan); outline: 2px solid var(--wia-cyan); outline-offset: 3px; }
+
+    /* Player-count tab — where the card's old "GAME :: 01" label used to sit. */
+    .wia-card .wia-tag {
+      position: absolute;
+      top: -12px; left: 28px;
+      background: var(--wia-bg-deep);
+      padding: 2px 12px;
+      font-family: 'Jura', sans-serif;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--wia-cyan);
+      box-shadow: 0 0 0 1.5px #5fdce4;
+    }
+
+    /* Narrow phones: smaller icons give the titles room (no orphaned words). */
+    @media (max-width: 420px) {
+      .t42-icon, .pb-card .pb-icon, .cf-card .cf-icon, .wia-card .icon-wrap { width: 88px; }
+      /* CRACKFACE is one long word: size it to the column so the last letter never clips */
+      .cf-card .cf-title { font-size: min(30px, 7vw); }
+      /* the plaque and the dice share the card's top edge — keep them apart */
+      .t42-plaque { left: 16px; padding: 7px 13px; letter-spacing: 1.3px; }
+      .t42-dice { right: 8px; top: -18px; }
+      .die { width: 30px; height: 30px; }
+    }
+    @media (max-width: 359px) {
+      .t42-icon, .pb-card .pb-icon, .cf-card .cf-icon, .wia-card .icon-wrap { width: 76px; }
+      .die { width: 26px; height: 26px; }
+      /* the penalty goal gets more room; the verdict stamp stays off the score line */
+      .pk-btn { min-width: 40px; padding: 0 8px; }
+      .pk-row { gap: 6px; }
+      .pk-stamp { top: -2px; }
+      .pk-stamp > span { font-size: 14px; padding: 3px 7px 4px; }
     }
 
     /* ===== Footer ===== */
-    footer {
-      margin-top: 64px;
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 56px 16px 56px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
+      text-align: center;
     }
-    .legal {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      justify-content: center;
-    }
-    .legal a {
-      font-family: 'Jura', sans-serif;
-      font-size: 12px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--muted);
-      text-decoration: none;
-      border-bottom: 1px dashed transparent;
-      transition: color 0.15s ease, border-color 0.15s ease;
-    }
-    .legal a:hover, .legal a:focus-visible {
-      color: var(--cyan);
-      border-color: var(--cyan);
-      outline: none;
-    }
-    /* Contact line — shows the address verbatim so it works even where
-       mailto: has no handler (the visitor can still read / copy it). */
+    @media (min-width: 1080px) { .site-footer { max-width: none; margin: 0; padding: 56px 0 64px; } }
+    .studio-mark { width: 36px; height: 36px; display: block; }
     .contact {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       align-items: baseline;
-      gap: 8px;
-      font-family: 'Jura', sans-serif;
+      gap: 4px 10px;
       font-size: 12px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--muted);
     }
     .contact a {
-      letter-spacing: 1px;
+      display: inline-block;
+      padding: 4px 0;
+      letter-spacing: 0.5px;
       text-transform: none;
-      color: var(--cyan);
+      color: var(--ink);
       text-decoration: none;
-      border-bottom: 1px dashed transparent;
+      border-bottom: 1px dashed rgba(236, 234, 230, 0.4);
       transition: border-color 0.15s ease;
     }
-    .contact a:hover, .contact a:focus-visible {
-      border-color: var(--cyan);
-      outline: none;
-    }
-    .copy {
-      font-family: 'Jura', sans-serif;
-      font-size: 11px;
-      letter-spacing: 3px;
-      color: rgba(151, 180, 188, 0.6);
-      text-transform: uppercase;
+    .contact a:hover { border-bottom-style: solid; border-color: var(--ink); }
+    .copy { font-size: 11px; letter-spacing: 2px; color: var(--faint); text-transform: uppercase; }
+
+    /* ===== Reduced motion: no tumbling, flipping or sliding ===== */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition-duration: 0.01ms !important; animation: none !important; }
+      .ambient { transition: --amb-1 0.6s linear, --amb-2 0.6s linear, --amb-3 0.6s linear !important; }
     }
   </style>
 </head>
 <body>
-  <div class="page">
-    <div class="lang-toggle" role="group" aria-label="Language">
-      <button type="button" data-set-lang="ru" aria-label="Русский">RU</button>
-      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+  <div class="ambient" aria-hidden="true"></div>
+  <a class="skip" href="#games"><span data-ru>Перейти к играм</span><span data-en>Skip to the games</span></a>
+
+  <header class="hero">
+    <div class="lang-toggle" role="group" aria-labelledby="lang-label">
+      <span class="sr-only" id="lang-label"><span data-ru>Язык</span><span data-en>Language</span></span>
+      <button type="button" data-set-lang="ru" lang="ru" title="Русский">RU</button>
+      <button type="button" data-set-lang="en" lang="en" title="English">EN</button>
     </div>
 
-    <header>
-      <div class="brand">SHVILLIGAN GAMES</div>
-      <div class="tagline">// independent game studio</div>
-      <div class="status"><span class="led"></span>SYSTEM :: ONLINE</div>
-    </header>
+    <h1 class="wordmark">
+      <span class="sr-only">Shvilligan Games</span>
+      <span class="ransom" aria-hidden="true">
+        <span class="word">
+          <span class="rl f-cfb" style="--r:-4deg;--y:.03em"><span class="rg">S</span></span>
+          <span class="rl f-t42a" style="--r:3deg;--y:-.04em"><span class="rg">H</span></span>
+          <span class="rl f-wiaa" style="--r:-2deg;--y:.05em"><span class="rg">V</span></span>
+          <span class="rl f-pbb" style="--r:5deg;--y:-.02em"><span class="rg">I</span></span>
+          <span class="rl f-t42b" style="--r:-6deg;--y:.02em"><span class="rg">L</span></span>
+          <span class="rl f-cfa" style="--r:2deg;--y:-.05em"><span class="rg">L</span></span>
+          <span class="rl f-wiab" style="--r:-3deg;--y:.04em"><span class="rg">I</span></span>
+          <span class="rl f-pba" style="--r:4deg;--y:-.03em"><span class="rg">G</span></span>
+          <span class="rl f-t42a" style="--r:-2deg;--y:.05em"><span class="rg">A</span></span>
+          <span class="rl f-cfb" style="--r:6deg;--y:-.02em"><span class="rg">N</span></span>
+        </span>
+        <span class="word">
+          <span class="rl f-wiaa" style="--r:-5deg;--y:.03em"><span class="rg">G</span></span>
+          <span class="rl f-pbb" style="--r:3deg;--y:-.04em"><span class="rg">A</span></span>
+          <span class="rl f-t42b" style="--r:-3deg;--y:.02em"><span class="rg">M</span></span>
+          <span class="rl f-cfa" style="--r:5deg;--y:.05em"><span class="rg">E</span></span>
+          <span class="rl f-pba" style="--r:-4deg;--y:-.03em"><span class="rg">S</span></span>
+        </span>
+      </span>
+    </h1>
 
-    <main>
-      <section class="pb-card">
-        <div class="pb-tag">GAME :: 03</div>
+    <!-- «Сколько вас?»: each card carries its own data-players and a hidden
+         .fits list (what to play for each count), so a new game only adds its card. -->
+    <div class="count needs-js" role="group" aria-labelledby="count-label">
+      <span class="count-label" id="count-label"><span data-ru>Сколько вас?</span><span data-en>How many of you?</span></span>
+      <div class="count-chips">
+        <button type="button" class="chip" data-n="1" aria-pressed="false">1</button>
+        <button type="button" class="chip" data-n="2" aria-pressed="false">2</button>
+        <button type="button" class="chip" data-n="3-4" aria-pressed="false">3–4</button>
+        <button type="button" class="chip" data-n="5-9" aria-pressed="false">5–9</button>
+        <button type="button" class="chip" data-n="10+" aria-pressed="false">10+</button>
+      </div>
+    </div>
+    <div class="count-result needs-js" id="count-result" aria-live="polite"></div>
+  </header>
+
+  <div class="layout">
+    <nav class="dock" aria-labelledby="dock-title">
+      <h2 class="dock-title" id="dock-title"><span data-ru>Игры студии</span><span data-en>Our games</span></h2>
+      <ul class="dock-list">
+        <li><a class="dock-item" href="#table-42" data-for="t42" style="--c: var(--c-t42)">
+          <img src="games/table-42/icon.webp" alt="" width="46" height="46">
+          <span class="dock-text"><span class="dock-name n-t42">Table 42</span><span class="dock-sub"><span data-ru>Настольные игры для двоих</span><span data-en>Board games for two</span></span></span>
+        </a></li>
+        <li><a class="dock-item" href="#penalty-bluff" data-for="pb" style="--c: var(--c-pb)">
+          <img src="games/penalty-bluff/icon.webp" alt="" width="46" height="46">
+          <span class="dock-text"><span class="dock-name n-pb">PENALTY BLUFF</span><span class="dock-sub"><span data-ru>Покажи влево&nbsp;— бей вправо</span><span data-en>Fake left. Shoot right.</span></span></span>
+        </a></li>
+        <li><a class="dock-item" href="#crackface" data-for="cf" style="--c: var(--c-cf)">
+          <img src="games/crackface/icon.webp" alt="" width="46" height="46">
+          <span class="dock-text"><span class="dock-name n-cf">CRACKFACE</span><span class="dock-sub"><span data-ru>Три игры в одной</span><span data-en>Three games in one</span></span></span>
+        </a></li>
+        <li><a class="dock-item" href="#who-is-ai" data-for="wia" style="--c: var(--c-wia)">
+          <img src="games/who-is-ai/icon.webp" alt="" width="46" height="46">
+          <span class="dock-text"><span class="dock-name n-wia">WHO IS AI<span class="q">?</span></span><span class="dock-sub"><span data-ru>Киберпанк-мафия</span><span data-en>Cyberpunk mafia</span></span></span>
+        </a></li>
+      </ul>
+    </nav>
+
+    <main id="games" class="cards">
+
+      <!-- ===================== TABLE 42 ===================== -->
+      <section class="t42-card" id="table-42" data-scene-key="t42" data-name="Table 42" data-players="1 2" aria-labelledby="t42-title">
+        <!-- «Новинка» — released 2026-11-25/27; drop the word once it's no longer new. -->
+        <div class="t42-plaque"><span data-ru>Новинка · 1–2 игрока</span><span data-en>New · 1–2 players</span></div>
+        <ul class="fits" hidden>
+          <li data-n="1"><span data-ru>задачи и игра против компьютера</span><span data-en>puzzles and games vs the computer</span></li>
+          <li data-n="2"><span data-ru>все 39 игр на одном телефоне, большинство&nbsp;— и по сети</span><span data-en>all 39 games on one phone, most of them online too</span></li>
+        </ul>
+        <div class="t42-face">
+          <div class="t42-head">
+            <img class="t42-icon" src="games/table-42/icon.webp" alt="Table 42" width="132" height="132">
+            <div class="t42-titles">
+              <h2 class="t42-title" id="t42-title">Table 42</h2>
+              <p class="t42-subtitle"><span data-ru>Настольные игры для двоих</span><span data-en>Board games for two</span></p>
+            </div>
+          </div>
+          <!-- Right after the heading in DOM order; CSS pins the dice to the card's top-right corner. -->
+          <span class="t42-dice" aria-hidden="true">
+            <svg class="die die--ivory" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="body" x="1" y="1" width="28" height="28" rx="6"/><g class="pips"><circle cx="9" cy="9" r="2.6"/><circle cx="21" cy="9" r="2.6"/><circle cx="9" cy="21" r="2.6"/><circle cx="21" cy="21" r="2.6"/></g></svg>
+            <svg class="die die--coal" viewBox="0 0 30 30" aria-hidden="true" focusable="false"><rect class="body" x="1" y="1" width="28" height="28" rx="6"/><g class="pips"><circle cx="9" cy="9" r="2.6"/><circle cx="21" cy="21" r="2.6"/></g></svg>
+          </span>
+
+          <div class="t42-divider" aria-hidden="true"><span class="ln"></span><span class="dt"></span><span class="dm"></span><span class="dt"></span><span class="ln"></span></div>
+
+          <ul class="t42-features">
+            <li class="t42-feat"><span data-ru><b>39 настольных игр</b> для двоих: шахматы, шашки, нарды, го и ещё 35</span><span data-en><b>39 board games</b> for two: chess, checkers, backgammon, go and 35 more</span></li>
+            <li class="t42-feat"><span data-ru><b>вдвоём на одном телефоне</b> или <b>против компьютера</b>&nbsp;— Новичок, Любитель, Мастер</span><span data-en><b>two on one phone</b> or <b>vs the computer</b>&nbsp;— Novice, Regular, Master</span></li>
+            <li class="t42-feat"><span data-ru><b>по сети</b>: с другом по коду стола, со случайным соперником или <b>по переписке</b>&nbsp;— до недели на ход</span><span data-en><b>online</b>: a friend by table code, a random opponent, or <b>by correspondence</b>&nbsp;— up to a week per move</span></li>
+            <li class="t42-feat"><span data-ru><b>разбор партии</b>: ошибки и сильные ходы, а ещё <b>задачи</b> и задача дня</span><span data-en><b>game review</b>: mistakes and strong moves, plus <b>puzzles</b> and a daily puzzle</span></li>
+            <li class="t42-feat"><span data-ru><b>счёт стола</b> для каждой пары и <b>свои фишки</b>: форма, материал, знак</span><span data-en>a <b>table score</b> for every pair and <b>your own pieces</b>: shape, material, mark</span></li>
+            <li class="t42-feat"><span data-ru>вдвоём и с компьютером&nbsp;— <b>без интернета</b></span><span data-en>one phone and vs the computer work <b>offline</b></span></li>
+          </ul>
+
+          <div class="t42-links">
+            <a class="t42-cta" href="https://apps.apple.com/app/id6827951170" rel="noopener">
+              <span class="t42-badge"><img src="assets/badge-app-store.webp" alt="" width="46" height="46"></span>
+              <span class="t42-val">App Store<span class="sr-only"> — Table 42</span></span>
+            </a>
+            <a class="t42-cta" href="https://play.google.com/store/apps/details?id=app.table42" rel="noopener">
+              <span class="t42-badge"><img src="assets/badge-google-play.webp" alt="" width="46" height="46"></span>
+              <span class="t42-val">Google Play<span class="sr-only"> — Table 42</span></span>
+            </a>
+          </div>
+
+          <div class="t42-footer-links">
+            <a class="t42-site" href="https://table42.games/" rel="noopener">table42.games</a>
+            <span data-ru><a href="https://table42.games/privacy/#ru" rel="noopener">Конфиденциальность</a></span><span data-en><a href="https://table42.games/privacy/" rel="noopener">Privacy Policy</a></span>
+            <span data-ru><a href="https://table42.games/terms/#ru" rel="noopener">Условия использования</a></span><span data-en><a href="https://table42.games/terms/" rel="noopener">Terms of Use</a></span>
+          </div>
+        </div>
+        <div class="t42-edge" aria-hidden="true"></div>
+      </section>
+
+      <!-- ===================== PENALTY BLUFF ===================== -->
+      <section class="pb-card" id="penalty-bluff" data-scene-key="pb" data-name="Penalty Bluff" data-players="1 2" aria-labelledby="pb-title">
+        <div class="pb-tag"><span data-ru>1–2 игрока</span><span data-en>1–2 players</span></div>
+        <ul class="fits" hidden>
+          <li data-n="1"><span data-ru>карьера и матчи против ИИ</span><span data-en>career and matches vs the AI</span></li>
+          <li data-n="2"><span data-ru>на одном телефоне или по сети</span><span data-en>one phone or online</span></li>
+        </ul>
         <div class="pb-edge"><div class="pb-paper">
           <div class="pb-head">
-            <img class="pb-icon" src="games/penalty-bluff/icon.png" alt="Penalty Bluff icon">
+            <img class="pb-icon" src="games/penalty-bluff/icon.webp" alt="Penalty Bluff" width="132" height="132">
             <div class="pb-titles">
-              <div class="pb-title">PENALTY BLUFF</div>
-              <div class="pb-subtitle"><span data-ru>Покажи влево — бей вправо</span><span data-en>Fake left. Shoot right.</span></div>
+              <h2 class="pb-title" id="pb-title">PENALTY BLUFF</h2>
+              <p class="pb-subtitle"><span data-ru>Покажи влево&nbsp;— бей&nbsp;вправо</span><span data-en>Fake left. Shoot&nbsp;right.</span></p>
             </div>
           </div>
 
-          <div class="pb-divider"></div>
+          <div class="pb-divider" aria-hidden="true"></div>
 
-          <div class="pb-features">
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>серия пенальти <b>один на один</b>: бьющий и вратарь <b>тайно</b> выбирают угол — совпало, сейв, нет — гол</span><span data-en>a <b>one-on-one</b> penalty shootout: shooter and keeper pick a corner <b>in secret</b> — same corner, saved; different, goal</span></div>
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>вдвоём на одном телефоне</b>, <b>по сети</b> по коду или ссылке или <b>против ИИ</b>, который учится на тебе</span><span data-en><b>two players on one phone</b>, <b>online</b> with a code or a link, or <b>vs an AI</b> that learns how you play</span></div>
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>матч — <b>за пару минут</b></span><span data-en><b>a couple of minutes</b> per match</span></div>
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>карьера</b>: у каждого соперника своя привычка — вычисли её и открой досье</span><span data-en><b>career</b>: every rival has a habit — find it and unlock their dossier</span></div>
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru><b>камера вместо фона</b>: игра снимает матч вместе с твоей реакцией</span><span data-en><b>camera background</b>: the game records the match with your reaction</span></div>
-            <div class="pb-feat"><span class="pb-arrow">▸</span><span data-ru>друг по ссылке играет <b>прямо в браузере</b>, без установки</span><span data-en>a friend with the link plays <b>right in the browser</b>, no install</span></div>
-          </div>
+          <ul class="pb-features">
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru>серия пенальти <b>один на один</b> за пару минут: бьющий и вратарь <b>тайно</b> выбирают угол&nbsp;— совпало, сейв, нет&nbsp;— гол</span><span data-en>a <b>one-on-one</b> penalty shootout in a couple of minutes: shooter and keeper pick a corner <b>in secret</b>&nbsp;— same corner, saved; different, goal</span></li>
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru><b>вдвоём на одном телефоне</b>, <b>по сети</b> по коду или ссылке или <b>против ИИ</b>, который учится на тебе</span><span data-en><b>two players on one phone</b>, <b>online</b> with a code or a link, or <b>vs an AI</b> that learns how you play</span></li>
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru><b>карьера</b>: у каждого соперника своя привычка&nbsp;— вычисли её и открой досье</span><span data-en><b>career</b>: every rival has a habit&nbsp;— find it and unlock their dossier</span></li>
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru><b>стикеры</b> в матчах по сети&nbsp;— блефуй «Сюда!», пока соперник выбирает угол</span><span data-en><b>stickers</b> in online matches&nbsp;— bluff “This way!” while your rival picks a corner</span></li>
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru><b>камера вместо фона</b>: игра снимает матч вместе с твоей реакцией</span><span data-en><b>camera background</b>: the game records the match with your reaction</span></li>
+            <li class="pb-feat"><span class="pb-arrow" aria-hidden="true">▸</span><span data-ru>друг по ссылке играет <b>прямо в браузере</b>, без установки</span><span data-en>a friend with the link plays <b>right in the browser</b>, no install</span></li>
+          </ul>
 
           <div class="pb-links">
             <a class="pb-cta" href="https://apps.apple.com/app/id6831475362" rel="noopener">
-              <span class="pb-badge"><img src="assets/badge-app-store.png" alt=""></span>
-              <span class="pb-meta">
-                <span class="pb-val">App Store</span>
-              </span>
+              <span class="pb-badge"><img src="assets/badge-app-store.webp" alt="" width="46" height="46" loading="lazy"></span>
+              <span class="pb-meta"><span class="pb-val">App Store<span class="sr-only"> — Penalty Bluff</span></span></span>
             </a>
-            <span class="pb-cta pb-cta--disabled" aria-disabled="true">
-              <span class="pb-badge"><img src="assets/badge-google-play.jpg" alt=""></span>
-              <span class="pb-meta">
-                <span class="pb-lbl"><span data-ru>Скоро · Coming soon</span><span data-en>Coming soon</span></span>
-                <span class="pb-val">Google Play</span>
-              </span>
-            </span>
+            <a class="pb-cta" href="https://play.google.com/store/apps/details?id=app.penaltybluff" rel="noopener">
+              <span class="pb-badge"><img src="assets/badge-google-play.webp" alt="" width="46" height="46" loading="lazy"></span>
+              <span class="pb-meta"><span class="pb-val">Google Play<span class="sr-only"> — Penalty Bluff</span></span></span>
+            </a>
           </div>
 
           <div class="pb-footer-links">
             <a class="pb-site" href="https://penaltybluff.com/" rel="noopener">penaltybluff.com</a>
-            <a href="https://penaltybluff.com/privacy/" rel="noopener">Privacy Policy</a>
-            <a href="https://penaltybluff.com/terms/" rel="noopener">Terms of Use</a>
+            <a href="https://penaltybluff.com/privacy/" rel="noopener"><span data-ru>Конфиденциальность</span><span data-en>Privacy Policy</span></a>
+            <a href="https://penaltybluff.com/terms/" rel="noopener"><span data-ru>Условия использования</span><span data-en>Terms of Use</span></a>
+          </div>
+
+          <!-- Easter egg: one tap, one penalty. Below the store buttons, so it never pushes them down. -->
+          <div class="pk needs-js" data-pk>
+            <div class="pk-top">
+              <span class="pk-title"><span data-ru>Пробей пенальти</span><span data-en>Take a penalty</span></span>
+              <span class="pk-score"><span data-ru>Ты</span><span data-en>You</span> <b data-pk-you>0</b>:<b data-pk-keeper>0</b> <span data-ru>Вратарь</span><span data-en>Keeper</span></span>
+            </div>
+            <div class="pk-row">
+              <button type="button" class="pk-btn" data-shot="L"><span aria-hidden="true">◀</span><span class="pk-word"> <span data-ru>Влево</span><span data-en>Left</span></span></button>
+              <div class="pk-stage" aria-hidden="true">
+                <svg class="pk-goal" viewBox="0 0 200 106" focusable="false">
+                  <defs>
+                    <pattern id="pk-net" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0 0L8 8M8 0L0 8" stroke="#EFE6D2" stroke-opacity=".2" stroke-width="1"/></pattern>
+                  </defs>
+                  <rect x="25" y="17" width="150" height="81" fill="url(#pk-net)"/>
+                  <line x1="0" y1="99" x2="200" y2="99" stroke="#EFE6D2" stroke-opacity=".4" stroke-width="2"/>
+                  <path d="M22 99V14H178V99" fill="none" stroke="#1C1B19" stroke-width="6" transform="translate(3 3)"/>
+                  <path d="M22 99V14H178V99" fill="none" stroke="#EFE6D2" stroke-width="6"/>
+                  <g class="pk-keeper">
+                    <path d="M95 77L92 95M105 77L108 95" stroke="#1C1B19" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M92 57L78 46M108 57L122 46" stroke="#E7A92F" stroke-width="5" stroke-linecap="round"/>
+                    <circle cx="77" cy="45" r="4.5" fill="#EFE6D2" stroke="#1C1B19" stroke-width="1.5"/>
+                    <circle cx="123" cy="45" r="4.5" fill="#EFE6D2" stroke="#1C1B19" stroke-width="1.5"/>
+                    <path d="M89 53L111 53L108 79L92 79Z" fill="#E7A92F" stroke="#1C1B19" stroke-width="2" stroke-linejoin="round"/>
+                    <circle cx="100" cy="44" r="6.5" fill="#EFE6D2" stroke="#1C1B19" stroke-width="2"/>
+                  </g>
+                  <g class="pk-ball">
+                    <circle cx="100" cy="97" r="7" fill="#EFE6D2" stroke="#1C1B19" stroke-width="2"/>
+                    <path d="M100 93.2l3 2.2-1.1 3.4h-3.8l-1.1-3.4z" fill="#1C1B19"/>
+                  </g>
+                </svg>
+                <div class="pk-stamp"><span class="pk-s-goal"><span data-ru>ГОЛ!</span><span data-en>GOAL!</span></span><span class="pk-s-save"><span data-ru>СЕЙВ!</span><span data-en>SAVED!</span></span></div>
+              </div>
+              <button type="button" class="pk-btn" data-shot="R"><span class="pk-word"><span data-ru>Вправо</span><span data-en>Right</span> </span><span aria-hidden="true">▶</span></button>
+            </div>
+            <p class="pk-msg" data-pk-msg aria-live="polite"><span data-ru>Вратарь тоже выбирает угол тайно&nbsp;— и учится на тебе.</span><span data-en>The keeper picks a corner in secret too&nbsp;— and learns from you.</span></p>
           </div>
         </div></div>
       </section>
 
-      <section class="cf-card">
-        <div class="cf-tag">GAME :: 02</div>
+      <!-- ===================== CRACKFACE ===================== -->
+      <section class="cf-card" id="crackface" data-scene-key="cf" data-name="Crackface" data-players="1 2 3-4 5-9 10+" aria-labelledby="cf-title">
+        <div class="cf-tag"><span data-ru>1–20 игроков</span><span data-en>1–20 players</span></div>
+        <ul class="fits" hidden>
+          <li data-n="1"><span data-ru>Crackdle в одиночку</span><span data-en>Crackdle solo</span></li>
+          <li data-n="2"><span data-ru>«Угадай персонажа» и комната Crackdle</span><span data-en>Guess the Character, Crackdle room</span></li>
+          <li data-n="3-4"><span data-ru>«Угадай персонажа», «Найди крота», комната Crackdle</span><span data-en>Guess the Character, Find the Mole, Crackdle room</span></li>
+          <li data-n="5-9"><span data-ru>«Найди крота» и комната Crackdle</span><span data-en>Find the Mole, Crackdle room</span></li>
+          <li data-n="10+"><span data-ru>«Найди крота» и комната Crackdle (до 20), доска дел (до 50)</span><span data-en>Find the Mole and Crackdle room (up to 20), case board (up to 50)</span></li>
+        </ul>
         <div class="cf-head">
-          <img class="cf-icon" src="games/crackface/icon.png" alt="Crackface icon">
+          <img class="cf-icon" src="games/crackface/icon.webp" alt="Crackface" width="132" height="132" loading="lazy">
           <div class="cf-titles">
-            <div class="cf-title">CRACKFACE</div>
-            <div class="cf-subtitle"><span data-ru>Угадай секретного персонажа</span><span data-en>Guess the secret character</span></div>
+            <h2 class="cf-title" id="cf-title">CRACKFACE</h2>
+            <p class="cf-subtitle"><span data-ru>Три игры в&nbsp;одной</span><span data-en>Three games in&nbsp;one</span></p>
           </div>
         </div>
 
-        <div class="cf-divider"></div>
+        <div class="cf-divider" aria-hidden="true"></div>
 
-        <div class="cf-features">
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru><b>2–4</b> игрока</span><span data-en><b>2–4</b> players</span></div>
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru>играйте <b>на одном телефоне</b>, <b>каждый со своего</b> или <b>онлайн</b> по коду комнаты</span><span data-en>play <b>on one phone</b>, <b>each on their own</b>, or <b>online</b> with a room code</span></div>
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru>партия — <b>за пару минут</b></span><span data-en><b>a couple of minutes</b> per game</span></div>
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru><b>спрашивай</b>, вычёркивай и <b>угадай персонажа первым</b></span><span data-en><b>ask</b>, eliminate and <b>guess the character first</b></span></div>
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru>десятки <b>тематических наборов</b></span><span data-en>dozens of <b>themed packs</b></span></div>
-          <div class="cf-feat"><span class="cf-arrow">▸</span><span data-ru><b>собери свой</b> набор из любых фото</span><span data-en><b>build your own</b> pack from any photos</span></div>
-        </div>
+        <ul class="cf-features">
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru><b>Угадай персонажа</b>&nbsp;— на <b>2–4 игроков</b>: спрашивай, вычёркивай, назови первым</span><span data-en><b>Guess the Character</b>&nbsp;— <b>2–4 players</b>: ask, eliminate, name it first</span></li>
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru><b>Найди крота</b>&nbsp;— на <b>3–20 игроков</b>: вычисли, у кого чужой персонаж, а у кого&nbsp;— никакого</span><span data-en><b>Find the Mole</b>&nbsp;— <b>3–20 players</b>: spot who holds a different character, and who holds none</span></li>
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru><b>Crackdle</b>&nbsp;— разгадай загаданного за пару попыток <b>по признакам</b> или <b>по фото</b>, хоть в одиночку</span><span data-en><b>Crackdle</b>&nbsp;— crack the secret character in a few tries <b>by attributes</b> or <b>by photo</b>, even solo</span></li>
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru>Crackdle с друзьями: <b>комната до 20 человек</b> или <b>доска дел</b>&nbsp;— новые дела каждый день</span><span data-en>Crackdle with friends: a <b>room for up to 20</b> or a <b>case board</b>&nbsp;— new cases every day</span></li>
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru><b>на одном телефоне</b>, <b>каждый со своего</b> или <b>онлайн</b> по коду комнаты</span><span data-en><b>on one phone</b>, <b>each on their own</b>, or <b>online</b> with a room code</span></li>
+          <li class="cf-feat"><span class="cf-arrow" aria-hidden="true">▸</span><span data-ru>десятки <b>тематических наборов</b>&nbsp;— или <b>собери свой</b> из любых фото</span><span data-en>dozens of <b>themed packs</b>&nbsp;— or <b>build your own</b> from any photos</span></li>
+        </ul>
 
         <div class="cf-links">
           <a class="cf-cta" href="https://apps.apple.com/app/id6773009765" rel="noopener">
-            <span class="cf-badge"><img src="assets/badge-app-store.png" alt=""></span>
-            <span class="cf-meta">
-              <span class="cf-val">App Store</span>
-            </span>
+            <span class="cf-badge"><img src="assets/badge-app-store.webp" alt="" width="46" height="46" loading="lazy"></span>
+            <span class="cf-meta"><span class="cf-val">App Store<span class="sr-only"> — Crackface</span></span></span>
           </a>
           <a class="cf-cta" href="https://play.google.com/store/apps/details?id=app.crackface" rel="noopener">
-            <span class="cf-badge"><img src="assets/badge-google-play.jpg" alt=""></span>
-            <span class="cf-meta">
-              <span class="cf-val">Google Play</span>
-            </span>
+            <span class="cf-badge"><img src="assets/badge-google-play.webp" alt="" width="46" height="46" loading="lazy"></span>
+            <span class="cf-meta"><span class="cf-val">Google Play<span class="sr-only"> — Crackface</span></span></span>
           </a>
         </div>
 
         <div class="cf-footer-links">
           <a class="cf-legal cf-site" href="https://crackface.app/" rel="noopener">crackface.app</a>
-          <a class="cf-legal" href="https://legal.crackface.app/" rel="noopener">Privacy Policy · Terms of Use</a>
+          <a class="cf-legal" href="https://legal.crackface.app/" rel="noopener"><span data-ru>Конфиденциальность · Условия</span><span data-en>Privacy Policy · Terms of Use</span></a>
         </div>
       </section>
 
-      <section class="game-card">
+      <!-- ===================== WHO IS AI? ===================== -->
+      <section class="wia-card" id="who-is-ai" data-scene-key="wia" data-name="Who is AI?" data-players="5-9" aria-labelledby="wia-title">
+        <div class="wia-tag"><span data-ru>5–9 игроков</span><span data-en>5–9 players</span></div>
+        <ul class="fits" hidden>
+          <li data-n="5-9"><span data-ru>вся компания, без ведущего</span><span data-en>the whole group, no host needed</span></li>
+        </ul>
         <div class="card-head">
           <div class="icon-wrap">
-            <img src="games/who-is-ai/icon.png" alt="Who is AI? icon">
+            <img src="games/who-is-ai/icon.webp" alt="Who is AI?" width="132" height="132" loading="lazy">
           </div>
           <div class="titles">
-            <div class="game-title">WHO&nbsp;IS&nbsp;AI<span class="q">?</span></div>
-            <div class="game-subtitle"><span data-ru>Киберпанк-мафия</span><span data-en>Cyberpunk mafia</span></div>
+            <h2 class="game-title" id="wia-title">WHO&nbsp;IS&nbsp;AI<span class="q">?</span></h2>
+            <p class="game-subtitle"><span data-ru>Киберпанк-мафия</span><span data-en>Cyberpunk mafia</span></p>
           </div>
         </div>
 
-        <div class="divider"></div>
+        <div class="divider" aria-hidden="true"></div>
 
-        <div class="features">
-          <div class="feat"><span class="arrow">▸</span><span data-ru><b>5–9</b> игроков</span><span data-en><b>5–9</b> players</span></div>
-          <div class="feat"><span class="arrow">▸</span><span data-ru>играйте <b>на одном телефоне</b> или <b>каждый со своего</b> устройства</span><span data-en>play <b>on one phone</b> or <b>each on their own</b> device</span></div>
-          <div class="feat"><span class="arrow">▸</span><span data-ru>партия — <b>~15 минут</b></span><span data-en><b>~15 minutes</b> per game</span></div>
-          <div class="feat"><span class="arrow">▸</span><span data-ru>вместо мафии — <b>ИИ в команде</b></span><span data-en>instead of mafia — <b>AI in the team</b></span></div>
-          <div class="feat"><span class="arrow">▸</span><span data-ru><b>модули</b>, переворачивающие игру</span><span data-en>game-flipping <b>modules</b></span></div>
-          <div class="feat"><span class="arrow">▸</span><span data-ru>без ведущего</span><span data-en>no host needed</span></div>
-        </div>
+        <ul class="features">
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru><b>5–9</b> игроков</span><span data-en><b>5–9</b> players</span></li>
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru>играйте <b>на одном телефоне</b> или <b>каждый со своего</b> устройства</span><span data-en>play <b>on one phone</b> or <b>each on their own</b> device</span></li>
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru>партия&nbsp;— <b>~15 минут</b></span><span data-en><b>~15 minutes</b> per game</span></li>
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru>вместо мафии&nbsp;— <b>ИИ в команде</b></span><span data-en>instead of mafia&nbsp;— <b>AI in the team</b></span></li>
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru><b>модули</b>, переворачивающие игру</span><span data-en>game-flipping <b>modules</b></span></li>
+          <li class="feat"><span class="arrow" aria-hidden="true">▸</span><span data-ru>без ведущего</span><span data-en>no host needed</span></li>
+        </ul>
 
         <div class="links">
           <a class="cta" href="https://apps.apple.com/us/app/who-is-ai/id6767461180" rel="noopener">
-            <span class="badge"><img src="assets/badge-app-store.png" alt=""></span>
-            <span class="meta">
-              <span class="val">App Store</span>
-            </span>
+            <span class="badge"><img src="assets/badge-app-store.webp" alt="" width="52" height="52" loading="lazy"></span>
+            <span class="meta"><span class="val">App Store<span class="sr-only"> — Who is AI?</span></span></span>
           </a>
           <a class="cta" href="https://play.google.com/store/apps/details?id=com.artem.whoisai" rel="noopener">
-            <span class="badge"><img src="assets/badge-google-play.jpg" alt=""></span>
-            <span class="meta">
-              <span class="val">Google Play</span>
-            </span>
+            <span class="badge"><img src="assets/badge-google-play.webp" alt="" width="52" height="52" loading="lazy"></span>
+            <span class="meta"><span class="val">Google Play<span class="sr-only"> — Who is AI?</span></span></span>
           </a>
         </div>
 
-        <a class="card-legal" href="https://shvilligan.github.io/who-is-ai-legal/">Privacy Policy · Terms of Use</a>
+        <a class="card-legal" href="https://shvilligan.github.io/who-is-ai-legal/"><span data-ru>Конфиденциальность · Условия</span><span data-en>Privacy Policy · Terms of Use</span></a>
       </section>
     </main>
 
-    <footer>
-      <div class="contact">
+    <footer class="site-footer">
+      <svg class="studio-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g transform="rotate(-7 32 32)"><rect x="17" y="13" width="34" height="40" rx="3" fill="#B84A1E"/><rect x="13" y="9" width="34" height="40" rx="3" fill="#EDE8D5"/><text x="30" y="41.5" text-anchor="middle" font-family="'PT Serif', Georgia, serif" font-weight="700" font-size="34" fill="#1A1208">S</text></g></svg>
+      <p class="contact">
         <span data-ru>Связь и поддержка:</span><span data-en>Contact &amp; support:</span>
         <a href="mailto:artem.podrushnyak@gmail.com">artem.podrushnyak@gmail.com</a>
-      </div>
-      <div class="copy">©&nbsp;<span id="copy-years">2026</span>&nbsp;Shvilligan Games. All rights reserved.</div>
+      </p>
+      <p class="copy">©&nbsp;<span id="copy-years">2026</span>&nbsp;Shvilligan Games. <span data-ru>Все права защищены.</span><span data-en>All rights reserved.</span></p>
     </footer>
   </div>
 
@@ -923,7 +1598,7 @@
       var START = 2026;
       var now = new Date().getFullYear();
       var el = document.getElementById('copy-years');
-      if (el) el.textContent = now > START ? START + '\u2013' + now : String(START);
+      if (el) el.textContent = now > START ? START + '–' + now : String(START);
     })();
 
     // Language toggle. Initial value is set by the inline script in <head>
@@ -935,7 +1610,9 @@
       function sync() {
         var current = root.getAttribute('data-lang');
         buttons.forEach(function (b) {
-          b.classList.toggle('active', b.getAttribute('data-set-lang') === current);
+          var on = b.getAttribute('data-set-lang') === current;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
       }
       buttons.forEach(function (b) {
@@ -948,6 +1625,325 @@
         });
       });
       sync();
+    })();
+
+    var reduceMotion = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+    // Chameleon light: whichever card crosses the reading line (42% from the top)
+    // lends its colours to the ambient light, the dock marker and the browser bar.
+    (function () {
+      var root = document.documentElement;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('[data-scene-key]'));
+      if (!cards.length) return;
+      var links = document.querySelectorAll('.dock-item[data-for]');
+      var meta = document.querySelector('meta[name="theme-color"]');
+      var THEME = { studio: '#131315', t42: '#3C2B1D', pb: '#22362D', cf: '#7A2C12', wia: '#02070c' };
+      var current = null;
+      function setScene(key) {
+        if (key === current) return;
+        current = key;
+        root.setAttribute('data-scene', key);
+        links.forEach(function (a) {
+          if (a.getAttribute('data-for') === key) a.setAttribute('aria-current', 'true');
+          else a.removeAttribute('aria-current');
+        });
+        if (meta) meta.setAttribute('content', THEME[key] || THEME.studio);
+      }
+      function pick() {
+        var line = window.innerHeight * 0.42;
+        // The first screen stays the studio's own neutral light; the chameleon
+        // wakes up only once the visitor has scrolled into the cards.
+        if (window.scrollY < 60 || cards[0].getBoundingClientRect().top > line) { setScene('studio'); return; }
+        var best = cards[0], bestD = Infinity;
+        cards.forEach(function (c) {
+          var r = c.getBoundingClientRect();
+          var d = r.top > line ? r.top - line : (r.bottom < line ? line - r.bottom : 0);
+          if (d < bestD) { bestD = d; best = c; }
+        });
+        setScene(best.getAttribute('data-scene-key'));
+      }
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(pick, { rootMargin: '-42% 0px -57% 0px', threshold: 0 });
+        cards.forEach(function (c) { io.observe(c); });
+      }
+      // The observer alone can miss the first small scroll (no card crosses the
+      // line), so a passive, rAF-throttled scroll check covers the hand-off.
+      var queued = false;
+      window.addEventListener('scroll', function () {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(function () { queued = false; pick(); });
+      }, { passive: true });
+      window.addEventListener('resize', pick);
+      pick();
+    })();
+
+    // Ransom-note wordmark: tap / click reshuffles every letter;
+    // with a mouse, brushing over a letter re-cuts just that one.
+    (function () {
+      var ransom = document.querySelector('.ransom');
+      if (!ransom) return;
+      var tiles = Array.prototype.slice.call(ransom.querySelectorAll('.rl'));
+      var FAMS = { t42: ['f-t42a', 'f-t42b'], pb: ['f-pba', 'f-pbb'], cf: ['f-cfa', 'f-cfb'], wia: ['f-wiaa', 'f-wiab'] };
+      var KEYS = Object.keys(FAMS);
+      var ALL = [].concat(FAMS.t42, FAMS.pb, FAMS.cf, FAMS.wia);
+
+      function rnd(n) { return Math.floor(Math.random() * n); }
+      function famOf(el) {
+        for (var i = 0; i < KEYS.length; i++) {
+          var k = KEYS[i];
+          if (el.classList.contains(FAMS[k][0]) || el.classList.contains(FAMS[k][1])) return k;
+        }
+        return null;
+      }
+      function cls(el) { for (var i = 0; i < ALL.length; i++) if (el.classList.contains(ALL[i])) return ALL[i]; return null; }
+      function apply(el, c) {
+        ALL.forEach(function (x) { el.classList.remove(x); });
+        el.classList.add(c);
+        el.style.setProperty('--r', (Math.random() * 12 - 6).toFixed(1) + 'deg');
+        el.style.setProperty('--y', (Math.random() * 0.1 - 0.05).toFixed(3) + 'em');
+      }
+      function flip(el, c, delay) {
+        var inner = el.firstElementChild;
+        if (reduceMotion.matches || !inner.animate) { apply(el, c); return; }
+        el._busy = true;
+        setTimeout(function () {
+          var out = inner.animate([{ transform: 'scaleX(1)' }, { transform: 'scaleX(0)' }], { duration: 110, easing: 'ease-in', fill: 'forwards' });
+          out.onfinish = function () {
+            apply(el, c);
+            out.cancel();
+            var back = inner.animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 190, easing: 'cubic-bezier(.3,1.6,.6,1)' });
+            back.onfinish = function () { el._busy = false; };
+          };
+        }, delay || 0);
+      }
+      // A fresh deal: every game gets 3–4 letters, no two neighbours from the same game.
+      function deal() {
+        var pool = [];
+        for (var i = 0; i < tiles.length; i++) pool.push(KEYS[i % KEYS.length]);
+        for (var tries = 0; tries < 300; tries++) {
+          for (var j = pool.length - 1; j > 0; j--) { var k = rnd(j + 1), t = pool[j]; pool[j] = pool[k]; pool[k] = t; }
+          var ok = true;
+          for (var m = 1; m < pool.length; m++) if (pool[m] === pool[m - 1]) { ok = false; break; }
+          if (ok) break;
+        }
+        return pool;
+      }
+      function shuffleAll() {
+        var fams = deal();
+        tiles.forEach(function (el, i) {
+          var opts = FAMS[fams[i]];
+          var c = opts[rnd(2)];
+          if (c === cls(el)) c = opts[0] === c ? opts[1] : opts[0];
+          flip(el, c, i * 28);
+        });
+      }
+      function recut(i) {
+        var el = tiles[i];
+        if (el._busy) return;
+        var ban = [famOf(el), i > 0 ? famOf(tiles[i - 1]) : null, i < tiles.length - 1 ? famOf(tiles[i + 1]) : null];
+        var choices = KEYS.filter(function (k) { return ban.indexOf(k) === -1; });
+        if (!choices.length) return;
+        var fam = choices[rnd(choices.length)];
+        flip(el, FAMS[fam][rnd(2)], 0);
+      }
+      // Upgrade the wordmark into a real button (keyboard + screen readers). The
+      // button sits right after the h1, so the heading's name stays "Shvilligan Games".
+      var h1 = ransom.parentNode;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ransom-btn';
+      btn.innerHTML = '<span class="sr-only"><span data-ru>Перемешать буквы</span><span data-en>Shuffle the letters</span></span>';
+      h1.parentNode.insertBefore(btn, h1.nextSibling);
+      btn.appendChild(ransom);
+      btn.addEventListener('click', shuffleAll);
+      tiles.forEach(function (el, i) {
+        el.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') recut(i); });
+      });
+    })();
+
+    // Table 42 dice: tap to roll. Whatever happens mid-air, they land on 4 and 2.
+    (function () {
+      var holder = document.querySelector('.t42-dice');
+      if (!holder) return;
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = holder.className;
+      btn.innerHTML = holder.innerHTML + '<span class="sr-only"><span data-ru>Бросить кубики</span><span data-en>Roll the dice</span></span>';
+      holder.parentNode.replaceChild(btn, holder);
+      var dice = btn.querySelectorAll('.die');
+      var PIPS = {
+        1: [[15, 15]], 2: [[9, 9], [21, 21]], 3: [[9, 9], [15, 15], [21, 21]],
+        4: [[9, 9], [21, 9], [9, 21], [21, 21]], 5: [[9, 9], [21, 9], [15, 15], [9, 21], [21, 21]],
+        6: [[9, 8.5], [21, 8.5], [9, 15], [21, 15], [9, 21.5], [21, 21.5]]
+      };
+      var NS = 'http://www.w3.org/2000/svg';
+      function face(svg, n) {
+        var g = svg.querySelector('.pips');
+        while (g.firstChild) g.removeChild(g.firstChild);
+        PIPS[n].forEach(function (p) {
+          var c = document.createElementNS(NS, 'circle');
+          c.setAttribute('cx', p[0]); c.setAttribute('cy', p[1]); c.setAttribute('r', 2.6);
+          g.appendChild(c);
+        });
+      }
+      var rolling = false;
+      btn.addEventListener('click', function () {
+        if (rolling) return;
+        rolling = true;
+        var steps = reduceMotion.matches ? 3 : 9, t = 0;
+        if (!reduceMotion.matches && dice[0].animate) {
+          dice[0].animate([
+            { transform: 'translate(0,0) rotate(-9deg)' },
+            { transform: 'translate(-10px,-22px) rotate(170deg)' },
+            { transform: 'translate(-3px,-4px) rotate(300deg)' },
+            { transform: 'translate(0,-6px) rotate(340deg)' },
+            { transform: 'translate(0,0) rotate(351deg)' }
+          ], { duration: 780, easing: 'cubic-bezier(.2,.7,.3,1)' });
+          dice[1].animate([
+            { transform: 'translate(0,5px) rotate(8deg)' },
+            { transform: 'translate(8px,-18px) rotate(-160deg)' },
+            { transform: 'translate(2px,2px) rotate(-290deg)' },
+            { transform: 'translate(0,-2px) rotate(-338deg)' },
+            { transform: 'translate(0,5px) rotate(-352deg)' }
+          ], { duration: 820, easing: 'cubic-bezier(.2,.7,.3,1)' });
+        }
+        var iv = setInterval(function () {
+          face(dice[0], 1 + Math.floor(Math.random() * 6));
+          face(dice[1], 1 + Math.floor(Math.random() * 6));
+          if (++t >= steps) {
+            clearInterval(iv);
+            face(dice[0], 4);
+            face(dice[1], 2);
+            rolling = false;
+          }
+        }, 85);
+      });
+    })();
+
+    // «Сколько вас?» — pick a player count: the answer lists the games that fit
+    // (with the mode to play), the rest step back into the shadow. All data lives
+    // on the cards themselves (data-name, data-players, .fits), not in this script.
+    (function () {
+      var chips = Array.prototype.slice.call(document.querySelectorAll('.chip[data-n]'));
+      var out = document.getElementById('count-result');
+      if (!chips.length || !out) return;
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.cards > section[data-players]'));
+      var dock = document.querySelectorAll('.dock-item[data-for]');
+      var current = null;
+
+      function fits(card, n) { return (' ' + card.getAttribute('data-players') + ' ').indexOf(' ' + n + ' ') > -1; }
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+      function apply(n) {
+        current = n;
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-n') === n ? 'true' : 'false'); });
+        var hits = [];
+        cards.forEach(function (card) {
+          var ok = !n || fits(card, n);
+          card.classList.toggle('is-dim', !ok);
+          if (n && ok) hits.push(card);
+        });
+        dock.forEach(function (a) {
+          var card = document.querySelector('.cards > section[data-scene-key="' + a.getAttribute('data-for') + '"]');
+          a.classList.toggle('is-off', !!(n && card && !fits(card, n)));
+        });
+        if (!n) { out.innerHTML = ''; return; }
+        var html = '<ul class="fit-list">';
+        hits.forEach(function (card) {
+          var note = card.querySelector('.fits li[data-n="' + n + '"]');
+          var img = document.querySelector('.dock-item[data-for="' + card.getAttribute('data-scene-key') + '"] img');
+          html += '<li><a href="#' + card.id + '">' +
+            (img ? '<img src="' + esc(img.getAttribute('src')) + '" alt="" width="28" height="28">' : '') +
+            '<span><span class="fit-name">' + esc(card.getAttribute('data-name')) + '</span>' +
+            (note ? ' <span class="fit-note">— ' + note.innerHTML + '</span>' : '') +
+            '</span></a></li>';
+        });
+        html += '</ul><button type="button" class="count-reset"><span data-ru>Показать все игры</span><span data-en>Show all games</span></button>';
+        out.innerHTML = html;
+        out.querySelector('.count-reset').addEventListener('click', function () {
+          apply(null);
+          var first = chips[0];
+          if (first) first.focus();
+        });
+      }
+
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var n = c.getAttribute('data-n');
+          apply(current === n ? null : n);
+        });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape' || !current) return;
+        // If focus sits inside the answer we're about to clear, hand it back to the chip.
+        var inside = out.contains(document.activeElement);
+        var chip = chips.filter(function (c) { return c.getAttribute('data-n') === current; })[0] || chips[0];
+        apply(null);
+        if (inside) chip.focus();
+      });
+    })();
+
+    // Penalty Bluff easter egg: pick a corner; the keeper picks in secret too and,
+    // like the in-game AI, leans towards the side you've been favouring.
+    (function () {
+      var pk = document.querySelector('[data-pk]');
+      if (!pk) return;
+      var youEl = pk.querySelector('[data-pk-you]');
+      var keepEl = pk.querySelector('[data-pk-keeper]');
+      var msg = pk.querySelector('[data-pk-msg]');
+      var you = 0, keeper = 0, hist = [], t1 = 0, t2 = 0, inFlight = false;
+      var MSG = {
+        goal: ['Гол! Вратарь прыгнул не туда.', 'Goal! The keeper went the wrong way.'],
+        save: ['Сейв! Вратарь угадал угол.', 'Saved! The keeper read your corner.'],
+        read: ['Сейв! Он заметил, куда ты любишь бить.', 'Saved! He noticed where you like to shoot.']
+      };
+      function say(pair) {
+        msg.innerHTML = '<span data-ru></span><span data-en></span>';
+        msg.firstChild.textContent = pair[0];
+        msg.lastChild.textContent = pair[1];
+      }
+      function snapBack() {
+        pk.classList.add('pk-snap');
+        pk.removeAttribute('data-shot');
+        pk.removeAttribute('data-dive');
+        pk.removeAttribute('data-result');
+        void pk.offsetWidth;
+        pk.classList.remove('pk-snap');
+      }
+      function keeperPick() {
+        var recent = hist.slice(-5);
+        var l = recent.filter(function (s) { return s === 'L'; }).length;
+        var r = recent.length - l;
+        if (recent.length >= 2 && l !== r) {
+          var fav = l > r ? 'L' : 'R';
+          return { side: Math.random() < 0.7 ? fav : (fav === 'L' ? 'R' : 'L'), read: true };
+        }
+        return { side: Math.random() < 0.5 ? 'L' : 'R', read: false };
+      }
+      Array.prototype.forEach.call(pk.querySelectorAll('.pk-btn[data-shot]'), function (b) {
+        b.addEventListener('click', function () {
+          if (inFlight) return; // a double tap must not swallow the kick that's already flying
+          inFlight = true;
+          clearTimeout(t2);
+          snapBack();
+          var shot = b.getAttribute('data-shot');
+          var pick = keeperPick();
+          hist.push(shot);
+          var saved = pick.side === shot;
+          pk.setAttribute('data-shot', shot);
+          pk.setAttribute('data-dive', pick.side);
+          t1 = setTimeout(function () {
+            pk.setAttribute('data-result', saved ? 'save' : 'goal');
+            if (saved) keeper++; else you++;
+            youEl.textContent = you;
+            keepEl.textContent = keeper;
+            say(saved ? (pick.read ? MSG.read : MSG.save) : MSG.goal);
+            inFlight = false;
+          }, reduceMotion.matches ? 0 : 380);
+          t2 = setTimeout(snapBack, 1900);
+        });
+      });
     })();
   </script>
 </body>
